@@ -386,45 +386,45 @@ export const projectsData: ProjectItem[] = [
     repoUrl: "",
   },
   {
-    id: "python-automation-bots",
+    id: "python-automation-suite",
     index: "08",
     category: "web-python",
     year: "2024–2026",
     metaTag: {
-      ar: "أتمتة بايثون // بوتات تيليجرام",
-      en: "PYTHON TOOLS // TELEGRAM BOTS",
+      ar: "أتمتة بايثون // أدوات سطح المكتب",
+      en: "PYTHON TOOLS // DESKTOP AUTOMATION",
     },
     title: {
-      ar: "أدوات الأتمتة وبوتات تيليجرام",
-      en: "Python Automation & Telegram Bots",
+      ar: "أدوات الأتمتة بلغة بايثون",
+      en: "Python Desktop Automation Suite",
     },
     summary: {
-      ar: "أدوات سطح مكتب متعددة الخيوط بلغة بايثون باستخدام easygui وcolorama، بالإضافة إلى بوتات تيليجرام معيارية مدعومة بـ SQLite.",
-      en: "Multi-threaded Python desktop tools built with easygui and colorama, alongside modular SQLite-backed Telegram bots.",
+      ar: "أدوات سطح مكتب متعددة الخيوط بلغة بايثون باستخدام easygui وcolorama، مع تخزين معياري للحالة والبيانات في SQLite.",
+      en: "Multi-threaded Python desktop tools built with easygui and colorama, paired with modular SQLite data persistence.",
     },
     role: {
-      ar: "مطور أتمتة بايثون وبوتات",
-      en: "Python Automation & Bot Developer",
+      ar: "مطور أدوات وأتمتة بايثون",
+      en: "Python Automation & Tooling Developer",
     },
-    stack: ["Python", "Threading", "SQLite", "easygui", "colorama", "Telegram Bot API"],
+    stack: ["Python", "Threading", "SQLite", "easygui", "colorama", "CLI Tooling"],
     problem: {
-      ar: "المهام المتكررة في إدارة الملفات والمجتمعات الرقمية تستهلك جهداً يدوياً كبيراً عند غياب أدوات سريعة وواضحة التشغيل.",
-      en: "Repetitive file workflows and community management tasks drain time when tools lack concurrency, persistent state, and clear operator feedback.",
+      ar: "المهام المتكررة في معالجة الملفات وإدارة البيانات المحلية تستهلك جهداً يدوياً كبيراً عند غياب أدوات سريعة وواضحة التشغيل.",
+      en: "Repetitive file workflows and local data tasks drain time when tools lack concurrency, persistent state, and clear operator feedback.",
     },
     solution: {
-      ar: "تطوير أدوات بايثون تعتمد المعالجة متعددة الخيوط وواجهات سهلة (easygui / colorama)، وبناء بوتات تيليجرام بهيكل وحدات (Modular) مع حفظ الحالة في SQLite.",
-      en: "Built concurrent Python utilities pairing clean terminal telemetry (colorama) and quick dialog prompts (easygui) with modular Telegram bots backed by relational SQLite storage.",
+      ar: "تطوير أدوات بايثون تعتمد المعالجة متعددة الخيوط وواجهات سهلة (easygui / colorama) بهيكل وحدات منظم مع حفظ الحالة في قواعد SQLite.",
+      en: "Built concurrent Python utilities pairing clean terminal telemetry (colorama) and quick dialog prompts (easygui) with modular architecture backed by relational SQLite storage.",
     },
     highlights: {
       ar: [
         "معالجة متوازية (Multi-threading) لتسريع المهام الدفعية.",
         "تجربة تشغيل واضحة للمستخدم النهائي عبر easygui ومخرجات ملونة عبر colorama.",
-        "حفظ موثوق للبيانات والجلسات في قواعد SQLite ضمن بوتات تيليجرام.",
+        "حفظ موثوق للبيانات والسجلات في قواعد SQLite المحلية.",
       ],
       en: [
         "Multi-threaded task pipelines for responsive batch automation.",
         "Accessible operator flows combining easygui dialogs and colorama console states.",
-        "Modular Telegram bot architecture with persistent SQLite data storage.",
+        "Modular local persistence backed by structured SQLite databases.",
       ],
     },
     image: "",
@@ -491,21 +491,21 @@ export const projectsData: ProjectItem[] = [
       en: "Eng Abderrahmane & Campus Workshops",
     },
     summary: {
-      ar: "سلسلة ريلز ومنشورات تعليمية تتابعها نحو 25 ألف طالب على @eng_abderrahmane، مجتمع @spywebtech، وورشة PowerPoint بالمدرج 3 في فيفري 2026.",
-      en: "Educational reels and carousels reaching ~25K students on @eng_abderrahmane, the @spywebtech tech hub, and the Feb 2026 campus PowerPoint workshop.",
+      ar: "سلسلة ريلز ومنشورات تعليمية تتابعها نحو 25 ألف طالب على @eng_abderrahmane، وورشة PowerPoint بالمدرج 3 في فيفري 2026.",
+      en: "Educational reels and carousels reaching ~25K students on @eng_abderrahmane, alongside the Feb 2026 campus PowerPoint workshop.",
     },
     role: {
       ar: "صانع محتوى تقني ومؤطّر ورشات",
       en: "Tech Content Creator & Workshop Speaker",
     },
-    stack: ["85+ Posts", "~25K Followers", "SpyWeb | TECH", "PowerPoint Workshop"],
+    stack: ["85+ Posts", "~25K Followers", "AI Workflows", "PowerPoint Workshop"],
     problem: {
       ar: "يواجه طلبة الجامعة صعوبة في ربط الدروس النظرية بأدوات الذكاء الاصطناعي العملية ومهارات العرض والتنظيم الأكاديمي.",
       en: "University students often struggle to bridge theoretical coursework with practical AI productivity workflows and clear presentation design.",
     },
     solution: {
-      ar: "إنتاج أكثر من 85 منشوراً تعليمياً مركزاً على @eng_abderrahmane، وإدارة قناة SpyWeb | TECH للموارد التقنية، وتأطير ورشة PowerPoint حضورية للطلبة في المدرج رقم 3 بكلية العلوم والتكنولوجيا بجامعة بسكرة (فيفري 2026).",
-      en: "Published 85+ actionable educational posts and reels on @eng_abderrahmane, curated technical guides on @spywebtech, and led an in-person student PowerPoint workshop at Lecture Hall 3, Faculty of Science & Technology (Feb 2026).",
+      ar: "إنتاج أكثر من 85 منشوراً تعليمياً مركزاً على @eng_abderrahmane، وتأطير ورشة PowerPoint حضورية للطلبة في المدرج رقم 3 بكلية العلوم والتكنولوجيا بجامعة بسكرة (فيفري 2026).",
+      en: "Published 85+ actionable educational posts and reels on @eng_abderrahmane, and led an in-person student PowerPoint workshop at Lecture Hall 3, Faculty of Science & Technology (Feb 2026).",
     },
     highlights: {
       ar: [

@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     template: "%s | Eng Abderrahmane",
   },
   description:
-    "طالب آلية وإعلام آلي صناعي بجامعة محمد خيضر بسكرة، مطوّر برمجيات وأنظمة أتمتة، وصانع محتوى تقني. Automation & Industrial Computing student at Mohamed Khider University of Biskra building web platforms, Python automation, Telegram bots, and Java Minecraft plugins & mods.",
+    "طالب آلية وإعلام آلي صناعي بجامعة محمد خيضر بسكرة، مطوّر برمجيات وأنظمة أتمتة، وصانع محتوى تقني. Automation & Industrial Computing student at Mohamed Khider University of Biskra building web platforms, Python automation tools, and Java Minecraft plugins & mods.",
   keywords: [
     "Eng Abderrahmane",
     "المهندس عبد الرحمان",
@@ -63,12 +63,10 @@ export const metadata: Metadata = {
     "Mohamed Khider University of Biskra",
     "جامعة محمد خيضر بسكرة",
     "Biskra",
-    "SpyWeb TECH",
     "PY-CHALLENGE 2026",
     "Minecraft Paper Plugin",
     "Fabric Mod",
     "Python Automation",
-    "Telegram Bots",
   ],
   authors: [
     {
@@ -83,14 +81,14 @@ export const metadata: Metadata = {
     alternateLocale: ["en_US"],
     title: "المهندس عبد الرحمان | Eng Abderrahmane — Portfolio",
     description:
-      "Automation & Industrial Computing student at Mohamed Khider University of Biskra. Full-stack web apps, Python automation & Telegram bots, Java Minecraft plugins & mods, and ~25K student tech community.",
+      "Automation & Industrial Computing student at Mohamed Khider University of Biskra. Full-stack web apps, Python automation tools, Java Minecraft plugins & mods, and ~25K student tech community.",
     siteName: "Eng Abderrahmane",
   },
   twitter: {
     card: "summary_large_image",
     title: "المهندس عبد الرحمان | Eng Abderrahmane",
     description:
-      "Automation & Industrial Computing · Full-Stack Web, Python Bots, Java (Paper/Fabric) & Tech Education.",
+      "Automation & Industrial Computing · Full-Stack Web, Python Automation, Java (Paper/Fabric) & Tech Education.",
   },
   robots: {
     index: true,

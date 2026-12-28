@@ -46,6 +46,12 @@ export function pickText(text: BilingualText, lang: Language): string {
   return text[lang];
 }
 
+export function formatGithubHandle(url: string): string {
+  const cleaned = url.trim().replace(/\/+$/, "");
+  if (!cleaned) return "";
+  return cleaned.replace(/^https?:\/\/(?:www\.)?github\.com\//i, "@");
+}
+
 export const siteConfig = {
   brandMark: "ABDERRAHMANE",
   footerSignature: "by abderrahmane dev",
@@ -80,19 +86,6 @@ export const siteConfig = {
       summary: {
         ar: "أكثر من 25 ألف متابع جامعي و+85 منشوراً تعليمياً حول الحياة الجامعية وأدوات الذكاء الاصطناعي العملية.",
         en: "~25K university student followers and 85+ educational posts on campus life & practical AI tools.",
-      },
-    },
-    telegram: {
-      url: "https://t.me/spywebtech",
-      handle: "@spywebtech",
-      name: "SpyWeb | TECH",
-      label: {
-        ar: "تيليجرام — SpyWeb | TECH",
-        en: "Telegram — SpyWeb | TECH",
-      },
-      summary: {
-        ar: "مجتمع وقناة SpyWeb | TECH للموارد البرمجية، البوتات، والأدوات التقنية التطبيقية.",
-        en: "SpyWeb | TECH community & channel for developer resources, automation tools, and tech notes.",
       },
     },
   },
@@ -137,8 +130,8 @@ export const siteConfig = {
       en: "Industrial Automation, Software Engineering & Practical Tech Content.",
     },
     valueProposition: {
-      ar: "طالب آلية وإعلام آلي صناعي — كلية العلوم والتكنولوجيا، جامعة محمد خيضر بسكرة. أصمم تطبيقات الويب التفاعلية، أدوات الأتمتة وبوتات تيليجرام، وإضافات ومودات ماينكرافت بلغة Java، إلى جانب تقديم محتوى وورشات تقنية لجمهور يتجاوز 25 ألف متابع.",
-      en: "Automation & Industrial Computing student at the Faculty of Science & Technology, Mohamed Khider University of Biskra. I build full-stack web applications, Python automation & Telegram bots, Java Minecraft plugins & mods, and educational tech content reaching ~25K followers.",
+      ar: "طالب آلية وإعلام آلي صناعي — كلية العلوم والتكنولوجيا، جامعة محمد خيضر بسكرة. أصمم تطبيقات الويب التفاعلية، أدوات الأتمتة بلغة بايثون، وإضافات ومودات ماينكرافت بلغة Java، إلى جانب تقديم محتوى وورشات تقنية لجمهور يتجاوز 25 ألف متابع.",
+      en: "Automation & Industrial Computing student at the Faculty of Science & Technology, Mohamed Khider University of Biskra. I build full-stack web applications, Python automation tools, Java Minecraft plugins & mods, and educational tech content reaching ~25K followers.",
     },
     primaryCta: {
       ar: "استكشف المشاريع",
@@ -178,15 +171,15 @@ export const siteConfig = {
       {
         key: { ar: "التركيز", en: "FOCUS" },
         value: {
-          ar: "تطبيقات الويب، أتمتة بايثون وبوتات تيليجرام، إضافات ومودات Java، أنظمة PLC",
-          en: "Full-Stack Web, Python & Telegram Bots, Java (Paper/Fabric), PLC Control",
+          ar: "تطبيقات الويب، أتمتة بايثون، إضافات ومودات Java، أنظمة PLC",
+          en: "Full-Stack Web, Python Automation, Java (Paper/Fabric), PLC Control",
         },
       },
       {
         key: { ar: "الوصول", en: "REACH" },
         value: {
-          ar: "+25K متابع (@eng_abderrahmane) · +85 منشوراً · @spywebtech",
-          en: "~25K followers (@eng_abderrahmane) · 85+ posts · @spywebtech",
+          ar: "+25K متابع (@eng_abderrahmane) · +85 منشوراً تعليمياً",
+          en: "~25K followers (@eng_abderrahmane) · 85+ educational posts",
         },
       },
       {
@@ -232,8 +225,8 @@ export const siteConfig = {
           en: "Software & Systems",
         },
         description: {
-          ar: "تطوير منصات الويب التفاعلية، أدوات الأتمتة متعددة الخيوط بلغة بايثون، بوتات تيليجرام بقواعد SQLite، وإضافات ومودات ماينكرافت بلغة Java.",
-          en: "Engineering web applications, multi-threaded Python automation tools, SQLite-backed Telegram bots, and Java plugins & mods for Paper and Fabric.",
+          ar: "تطوير منصات الويب التفاعلية، أدوات الأتمتة متعددة الخيوط بلغة بايثون، وإضافات ومودات ماينكرافت بلغة Java.",
+          en: "Engineering web applications, multi-threaded Python automation tools, and Java plugins & mods for Paper and Fabric.",
         },
         meta: {
           ar: "ويب · بايثون · Java",
@@ -248,12 +241,12 @@ export const siteConfig = {
           en: "Audience & Impact",
         },
         description: {
-          ar: "مجتمع يضم نحو 25 ألف طالب جامعي على حساب @eng_abderrahmane عبر أكثر من 85 منشوراً تعليمياً، إلى جانب تأسيس مجتمع SpyWeb | TECH على تيليجرام.",
-          en: "~25K university student followers on @eng_abderrahmane across 85+ educational posts on campus life & practical AI tools, plus founder of @spywebtech.",
+          ar: "مجتمع يضم نحو 25 ألف طالب جامعي على حساب @eng_abderrahmane عبر أكثر من 85 منشوراً تعليمياً حول الحياة الجامعية وأدوات الذكاء الاصطناعي العملية.",
+          en: "~25K university student followers on @eng_abderrahmane across 85+ educational posts on campus life & practical AI tools.",
         },
         meta: {
-          ar: "@eng_abderrahmane · @spywebtech",
-          en: "@eng_abderrahmane · @spywebtech",
+          ar: "@eng_abderrahmane · +85 منشوراً",
+          en: "@eng_abderrahmane · 85+ Posts",
         },
       },
       {
@@ -319,8 +312,8 @@ export const siteConfig = {
         code: "01",
         title: { ar: "البرمجيات والويب", en: "Software & Web" },
         subtitle: {
-          ar: "تطبيقات متكاملة، أتمتة، وبوتات",
-          en: "Full-Stack Apps, Automation & Bots",
+          ar: "تطبيقات متكاملة، أتمتة، وأدوات برمجية",
+          en: "Full-Stack Apps, Automation & Tooling",
         },
         items: [
           {
@@ -333,8 +326,8 @@ export const siteConfig = {
           {
             name: "Python (Threading / SQLite)",
             detail: {
-              ar: "أدوات سطح المكتب، معالجة متعددة الخيوط، وبوتات تيليجرام",
-              en: "Multi-threaded utilities, easygui/colorama & Telegram bots",
+              ar: "أدوات سطح المكتب، معالجة متعددة الخيوط، وقواعد SQLite",
+              en: "Multi-threaded utilities, easygui/colorama & SQLite persistence",
             },
           },
           {
@@ -445,10 +438,10 @@ export const siteConfig = {
             },
           },
           {
-            name: "Technical Community (@spywebtech)",
+            name: "Practical AI & Study Workflows",
             detail: {
-              ar: "تنظيم الموارد التقنية والشروحات لمجتمع SpyWeb | TECH",
-              en: "Curating tech tools & programming guides on Telegram",
+              ar: "شروحات تطبيقية لأدوات الذكاء الاصطناعي وتنظيم الدراسة الجامعية",
+              en: "Actionable guides on practical AI tools and university study workflows",
             },
           },
           {
@@ -497,11 +490,11 @@ export const siteConfig = {
         tag: { ar: "JAVA · PYTHON · PLC", en: "JAVA · PYTHON · PLC" },
         title: {
           ar: "بناء منظومة إضافات ومودات ماينكرافت وأدوات بايثون",
-          en: "Java Minecraft Suite, Python Tools & Telegram Bots",
+          en: "Java Minecraft Suite & Python Automation Tools",
         },
         description: {
-          ar: "تطوير سلسلة إضافات Paper (LiteNPC، AutoXrayShield، BrandHUD) ومودات Fabric (Holobuild، ChestMemory، SafeZoneMap)، بالتوازي مع أدوات أتمتة بلغة بايثون وبوتات تيليجرام.",
-          en: "Engineered Paper plugins (LiteNPC, AutoXrayShield, BrandHUD), Fabric mods (Holobuild, ChestMemory, SafeZoneMap), multi-threaded Python utilities, and SQLite Telegram bots.",
+          ar: "تطوير سلسلة إضافات Paper (LiteNPC، AutoXrayShield، BrandHUD) ومودات Fabric (Holobuild، ChestMemory، SafeZoneMap)، بالتوازي مع أدوات أتمتة بلغة بايثون مدعومة بـ SQLite.",
+          en: "Engineered Paper plugins (LiteNPC, AutoXrayShield, BrandHUD), Fabric mods (Holobuild, ChestMemory, SafeZoneMap), and multi-threaded Python utilities backed by SQLite.",
         },
       },
       {
@@ -509,12 +502,12 @@ export const siteConfig = {
         period: { ar: "المجتمع والمحتوى", en: "COMMUNITY" },
         tag: { ar: "~25K متابع · +85 منشوراً", en: "~25K FOLLOWERS · 85+ POSTS" },
         title: {
-          ar: "توسيع منصة @eng_abderrahmane وتأسيس SpyWeb | TECH",
-          en: "Scaling @eng_abderrahmane & Founding @spywebtech",
+          ar: "نمو منصة @eng_abderrahmane وخدمة المجتمع الطلابي",
+          en: "Growing the @eng_abderrahmane Student Community",
         },
         description: {
-          ar: "مشاركة أكثر من 85 محتوى تعليمياً عملياً للطلبة الجامعيين حول الحياة الأكاديمية وأدوات الذكاء الاصطناعي، وبناء قناة ومجتمع SpyWeb | TECH على تيليجرام.",
-          en: "Grew an audience of ~25K university students through 85+ educational posts on study workflows & practical AI tools, alongside launching the SpyWeb | TECH Telegram hub.",
+          ar: "مشاركة أكثر من 85 محتوى تعليمياً عملياً للطلبة الجامعيين حول الحياة الأكاديمية وأدوات الذكاء الاصطناعي عبر إنستغرام وصولاً إلى نحو 25 ألف متابع.",
+          en: "Grew an audience of ~25K university students on Instagram through 85+ educational posts on campus workflows and practical AI tools.",
         },
       },
       {
@@ -554,8 +547,8 @@ export const siteConfig = {
       en: "Start a Project or Technical Collaboration.",
     },
     subtitle: {
-      ar: "متاح للتعاون في تطوير تطبيقات الويب، أدوات الأتمتة وبوتات تيليجرام، إضافات ماينكرافت، أو الورشات الطلابية والتقنية.",
-      en: "Open for web applications, Python automation & Telegram bots, Minecraft Java plugins/mods, and educational collaborations.",
+      ar: "متاح للتعاون في تطوير تطبيقات الويب، أدوات الأتمتة بلغة بايثون، إضافات ماينكرافت، أو الورشات الطلابية والتقنية.",
+      en: "Open for web applications, Python automation tools, Minecraft Java plugins/mods, and educational collaborations.",
     },
     verifiedTitle: {
       ar: "القنوات الرسمية الموثقة",
@@ -566,12 +559,16 @@ export const siteConfig = {
       en: "Open Channel",
     },
     emailLabel: { ar: "البريد الإلكتروني", en: "Email" },
-    githubLabel: { ar: "GitHub", en: "GitHub" },
+    githubLabel: { ar: "جيت هاب", en: "GitHub" },
+    githubSummary: {
+      ar: "مستودعات الشيفرة المصدرية، المشاريع البرمجية، وإضافات وأدوات التطوير.",
+      en: "Open-source repositories, software systems, Minecraft dev tools, and experiments.",
+    },
     briefBuilder: {
       header: { ar: "مولّد ملخص المشروع السريع", en: "QUICK PROJECT BRIEF" },
       helperText: {
-        ar: "اختر نوع الطلب وأضف ملاحظتك لنسخ رسالة منظمة جاهزة للإرسال مباشرة عبر إنستغرام أو تيليجرام.",
-        en: "Select a track and add a brief note to copy a clean, ready-to-send message for Instagram or Telegram DM.",
+        ar: "اختر نوع الطلب وأضف ملاحظتك لنسخ رسالة منظمة جاهزة للإرسال مباشرة عبر إنستغرام أو البريد الإلكتروني.",
+        en: "Select a track and add a brief note to copy a clean, ready-to-send message for Instagram DM or email.",
       },
       typeLabel: { ar: "نوع المشروع", en: "Project Type" },
       nameLabel: { ar: "الاسم أو الجهة (اختياري)", en: "Name or Organization (Optional)" },
@@ -585,15 +582,15 @@ export const siteConfig = {
       copyButton: { ar: "نسخ الرسالة", en: "Copy Brief" },
       copiedButton: { ar: "تم النسخ", en: "Copied" },
       sendViaIg: { ar: "إرسال عبر إنستغرام", en: "DM on Instagram" },
-      sendViaTg: { ar: "إرسال عبر تيليجرام", en: "Message on Telegram" },
+      sendViaEmail: { ar: "إرسال عبر البريد", en: "Send via Email" },
       types: [
         {
           id: "web",
           label: { ar: "تطبيق ويب", en: "Web App" },
         },
         {
-          id: "bot",
-          label: { ar: "بوت أو أتمتة بايثون", en: "Bot / Automation" },
+          id: "automation",
+          label: { ar: "أداة أتمتة بايثون", en: "Python Automation" },
         },
         {
           id: "minecraft",

@@ -4,16 +4,14 @@ import {
   ArrowUpLeft,
   ArrowUpRight,
   Check,
-  Code2,
   Copy,
   Mail,
-  Send,
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { usePreferences } from "@/context/PreferencesContext";
-import { pickText, siteConfig } from "@/data/site";
+import { formatGithubHandle, pickText, siteConfig } from "@/data/site";
 
 function InstagramGlyph({ className }: { className?: string }) {
   return (
@@ -34,6 +32,24 @@ function InstagramGlyph({ className }: { className?: string }) {
   );
 }
 
+function GitHubGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+      <path d="M9 18c-4.51 2-5-2-7-2" />
+    </svg>
+  );
+}
+
 export function ContactSection() {
   const { lang } = usePreferences();
   const {
@@ -45,6 +61,7 @@ export function ContactSection() {
     openChannel,
     emailLabel,
     githubLabel,
+    githubSummary,
     briefBuilder,
   } = siteConfig.contactSection;
 
@@ -59,6 +76,8 @@ export function ContactSection() {
 
   const optionalEmail = siteConfig.optional.email.trim();
   const optionalGithub = siteConfig.optional.githubUrl.trim();
+  const githubDisplayHandle = formatGithubHandle(optionalGithub);
+  const cleanEmail = optionalEmail.replace(/^mailto:/, "");
 
   const activeType = useMemo(() => {
     return (
@@ -93,6 +112,15 @@ export function ContactSection() {
     return `${greeting}\n${topic}\n${details}`;
   }, [activeType, lang, senderName, note]);
 
+  const mailtoHref = useMemo(() => {
+    if (!cleanEmail) return "";
+    const subject = encodeURIComponent(
+      `${pickText(activeType.label, lang)} — ${pickText(siteConfig.identity.name, lang)}`
+    );
+    const body = encodeURIComponent(generatedBrief);
+    return `mailto:${cleanEmail}?subject=${subject}&body=${body}`;
+  }, [cleanEmail, activeType, lang, generatedBrief]);
+
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(generatedBrief);
@@ -114,10 +142,7 @@ export function ContactSection() {
   };
 
   return (
-    <section
-      id="contact"
-      className="py-16 sm:py-20"
-    >
+    <section id="contact" className="py-16 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index={index}
@@ -128,124 +153,115 @@ export function ContactSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Verified Direct Contact Cards */}
-          <Reveal className="lg:col-span-5 space-y-4">
+          <Reveal className="lg:col-span-6 space-y-4">
             <div className="font-mono text-xs uppercase tracking-wider text-[var(--muted)]">
               {pickText(verifiedTitle, lang)}
             </div>
 
-            <a
-              href={siteConfig.links.instagram.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group block bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] rounded-sm p-5 transition-colors"
+            <div
+              className={`grid gap-4 ${
+                optionalGithub ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"
+              }`}
             >
-              <div className="flex items-start justify-between gap-3 mb-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 border border-[var(--border)] bg-[var(--bg)] rounded-sm flex items-center justify-center text-[var(--ink)] group-hover:border-[var(--accent)] group-hover:text-[var(--accent)] transition-colors">
-                    <InstagramGlyph className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-[var(--ink)]">
-                      {pickText(siteConfig.links.instagram.label, lang)}
-                    </div>
-                    <div className="font-mono text-xs text-[var(--accent)]">
-                      {siteConfig.links.instagram.handle}
-                    </div>
-                  </div>
-                </div>
-                <DirectionalArrow
-                  className="w-4 h-4 text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors"
-                  aria-hidden="true"
-                />
-              </div>
-
-              <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed mb-3">
-                {pickText(siteConfig.links.instagram.summary, lang)}
-              </p>
-
-              <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink)]">
-                {pickText(openChannel, lang)}
-              </span>
-            </a>
-
-            <a
-              href={siteConfig.links.telegram.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group block bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] rounded-sm p-5 transition-colors"
-            >
-              <div className="flex items-start justify-between gap-3 mb-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 border border-[var(--border)] bg-[var(--bg)] rounded-sm flex items-center justify-center text-[var(--ink)] group-hover:border-[var(--accent)] group-hover:text-[var(--accent)] transition-colors">
-                    <Send className="w-4 h-4" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-[var(--ink)]">
-                      {pickText(siteConfig.links.telegram.label, lang)}
-                    </div>
-                    <div className="font-mono text-xs text-[var(--accent)]">
-                      {siteConfig.links.telegram.handle}
-                    </div>
-                  </div>
-                </div>
-                <DirectionalArrow
-                  className="w-4 h-4 text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors"
-                  aria-hidden="true"
-                />
-              </div>
-
-              <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed mb-3">
-                {pickText(siteConfig.links.telegram.summary, lang)}
-              </p>
-
-              <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink)]">
-                {pickText(openChannel, lang)}
-              </span>
-            </a>
-
-            {optionalEmail ? (
               <a
-                href={
-                  optionalEmail.startsWith("mailto:")
-                    ? optionalEmail
-                    : `mailto:${optionalEmail}`
-                }
+                href={siteConfig.links.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col justify-between bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] rounded-sm p-5 transition-colors h-full"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3 mb-3">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="w-9 h-9 border border-[var(--border)] bg-[var(--bg)] rounded-sm flex items-center justify-center text-[var(--ink)] group-hover:border-[var(--accent)] group-hover:text-[var(--accent)] transition-colors shrink-0">
+                        <InstagramGlyph className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-sm font-semibold text-[var(--ink)]">
+                          {pickText(siteConfig.links.instagram.label, lang)}
+                        </div>
+                        <div className="font-mono text-xs text-[var(--accent)] truncate">
+                          {siteConfig.links.instagram.handle}
+                        </div>
+                      </div>
+                    </div>
+                    <DirectionalArrow
+                      className="w-4 h-4 text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors shrink-0"
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed mb-4">
+                    {pickText(siteConfig.links.instagram.summary, lang)}
+                  </p>
+                </div>
+
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink)]">
+                  {pickText(openChannel, lang)}
+                </span>
+              </a>
+
+              {optionalGithub ? (
+                <a
+                  href={optionalGithub}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col justify-between bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] rounded-sm p-5 transition-colors h-full"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-3 mb-3">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-9 h-9 border border-[var(--border)] bg-[var(--bg)] rounded-sm flex items-center justify-center text-[var(--ink)] group-hover:border-[var(--accent)] group-hover:text-[var(--accent)] transition-colors shrink-0">
+                          <GitHubGlyph className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-sm font-semibold text-[var(--ink)]">
+                            {pickText(githubLabel, lang)}
+                          </div>
+                          <div className="font-mono text-xs text-[var(--accent)] truncate">
+                            {githubDisplayHandle}
+                          </div>
+                        </div>
+                      </div>
+                      <DirectionalArrow
+                        className="w-4 h-4 text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors shrink-0"
+                        aria-hidden="true"
+                      />
+                    </div>
+
+                    <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed mb-4">
+                      {pickText(githubSummary, lang)}
+                    </p>
+                  </div>
+
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink)]">
+                    {pickText(openChannel, lang)}
+                  </span>
+                </a>
+              ) : null}
+            </div>
+
+            {cleanEmail ? (
+              <a
+                href={`mailto:${cleanEmail}`}
                 className="group flex items-center justify-between gap-3 bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] rounded-sm p-4 transition-colors"
               >
-                <div className="flex items-center gap-3">
-                  <Mail className="w-4 h-4 text-[var(--accent)]" aria-hidden="true" />
-                  <div>
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-9 h-9 border border-[var(--border)] bg-[var(--bg)] rounded-sm flex items-center justify-center text-[var(--ink)] group-hover:border-[var(--accent)] group-hover:text-[var(--accent)] transition-colors shrink-0">
+                    <Mail className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
                     <div className="text-xs font-mono text-[var(--muted)]">
                       {pickText(emailLabel, lang)}
                     </div>
-                    <div className="font-mono text-xs text-[var(--ink)]">
-                      {optionalEmail.replace(/^mailto:/, "")}
+                    <div className="font-mono text-xs sm:text-sm text-[var(--ink)] truncate">
+                      {cleanEmail}
                     </div>
                   </div>
                 </div>
-                <DirectionalArrow className="w-4 h-4 text-[var(--muted)]" aria-hidden="true" />
-              </a>
-            ) : null}
-
-            {optionalGithub ? (
-              <a
-                href={optionalGithub}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-3 bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] rounded-sm p-4 transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <Code2 className="w-4 h-4 text-[var(--accent)]" aria-hidden="true" />
-                  <div>
-                    <div className="text-xs font-mono text-[var(--muted)]">
-                      {pickText(githubLabel, lang)}
-                    </div>
-                    <div className="font-mono text-xs text-[var(--ink)]">
-                      {optionalGithub}
-                    </div>
-                  </div>
-                </div>
-                <DirectionalArrow className="w-4 h-4 text-[var(--muted)]" aria-hidden="true" />
+                <DirectionalArrow
+                  className="w-4 h-4 text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors shrink-0"
+                  aria-hidden="true"
+                />
               </a>
             ) : null}
           </Reveal>
@@ -253,7 +269,7 @@ export function ContactSection() {
           {/* Quick Project Brief Helper */}
           <Reveal
             delay={0.08}
-            className="lg:col-span-7 bg-[var(--surface)] border border-[var(--border)] rounded-sm"
+            className="lg:col-span-6 bg-[var(--surface)] border border-[var(--border)] rounded-sm"
           >
             <div className="px-5 py-3.5 border-b border-[var(--border)] bg-[var(--surface-recess)] flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -377,15 +393,15 @@ export function ContactSection() {
                   <span>{pickText(briefBuilder.sendViaIg, lang)}</span>
                 </a>
 
-                <a
-                  href={siteConfig.links.telegram.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--ink)] text-[var(--ink)] text-xs sm:text-sm font-medium rounded-sm transition-colors"
-                >
-                  <Send className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{pickText(briefBuilder.sendViaTg, lang)}</span>
-                </a>
+                {mailtoHref ? (
+                  <a
+                    href={mailtoHref}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--ink)] text-[var(--ink)] text-xs sm:text-sm font-medium rounded-sm transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{pickText(briefBuilder.sendViaEmail, lang)}</span>
+                  </a>
+                ) : null}
               </div>
             </div>
           </Reveal>

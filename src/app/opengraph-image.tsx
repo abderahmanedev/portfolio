@@ -92,7 +92,7 @@ export default function OpenGraphImage() {
               color: "#66645D",
             }}
           >
-            Web Apps, Python Automation & Telegram Bots, Java Minecraft Plugins & Mods, PLC Prototypes, and ~25K Student Tech Community.
+            Web Apps, Python Automation Tools, Java Minecraft Plugins & Mods, PLC Prototypes, and ~25K Student Tech Community.
           </div>
         </div>
 
@@ -107,7 +107,7 @@ export default function OpenGraphImage() {
             color: "#66645D",
           }}
         >
-          <span>@eng_abderrahmane · t.me/spywebtech</span>
+          <span>@eng_abderrahmane · github.com/abderahmanedev</span>
           <span style={{ color: "#141413", fontWeight: 600 }}>
             by abderrahmane dev
           </span>
