@@ -310,38 +310,38 @@ export const siteConfig = {
     columns: [
       {
         code: "01",
-        title: { ar: "البرمجيات والويب", en: "Software & Web" },
+        title: { ar: "البرمجيات، الويب وسطح المكتب", en: "Software, Web & Desktop" },
         subtitle: {
-          ar: "تطبيقات متكاملة، أتمتة، وأدوات برمجية",
-          en: "Full-Stack Apps, Automation & Tooling",
+          ar: "تطبيقات ويب وسطح مكتب، أتمتة، وقواعد بيانات",
+          en: "Web Apps, Desktop Systems & Automation",
         },
         items: [
           {
             name: "Next.js / React / TypeScript",
             detail: {
-              ar: "واجهات حديثة وتطبيقات ويب سريعة النشر على Vercel",
-              en: "App Router interfaces & production Vercel apps",
+              ar: "واجهات حديثة ثنائية اللغة وتطبيقات ويب سريعة النشر على Vercel",
+              en: "App Router bilingual interfaces & production Vercel web apps",
             },
           },
           {
-            name: "Python (Threading / SQLite)",
+            name: "Python / PySide6 (Qt) / QPainter",
             detail: {
-              ar: "أدوات سطح المكتب، معالجة متعددة الخيوط، وقواعد SQLite",
-              en: "Multi-threaded utilities, easygui/colorama & SQLite persistence",
+              ar: "تطبيقات سطح مكتب مستقلة، رسم شعاعي للمستندات، وJinja2 وpython-docx/lxml",
+              en: "Desktop GUIs, millimeter vector rendering, Jinja2 & python-docx/lxml",
             },
           },
           {
-            name: "Node.js / REST & LAN Modes",
+            name: "SQLite / pytest / PyInstaller",
             detail: {
-              ar: "منصات مسابقات محلية وعبر الشبكة مع شاشات عرض مباشرة",
-              en: "Competition backends with LAN/online sync & live TV screens",
+              ar: "مخططات بيانات مطبّعة، اختبارات آلية، وتحزيم تنفيذيات مستقلة (.exe)",
+              en: "Normalized schemas, multi-phase test suites & standalone .exe builds",
             },
           },
           {
-            name: "Tailwind CSS / HTML5 / CSS3",
+            name: "Node.js / Tailwind CSS / LAN Sync",
             detail: {
-              ar: "تصميم أنظمة واجهات ثنائية اللغة RTL / LTR دقيقة",
-              en: "Bilingual RTL/LTR editorial interfaces & structured layouts",
+              ar: "منصات مسابقات محلية وعبر الشبكة مع شاشات عرض مباشرة وأنظمة RTL/LTR",
+              en: "LAN/online backends, live TV screens & structured RTL/LTR styling",
             },
           },
         ],
@@ -534,6 +534,19 @@ export const siteConfig = {
         description: {
           ar: "تطوير وإطلاق تطبيق ويب متكامل لإدارة المسابقات البرمجية بوضعَي الشبكة المحلية (LAN) والإنترنت، مع شاشة عرض مباشرة للقاعات (tv.html) ونشر على Vercel.",
           en: "Built and deployed a full-stack coding competition platform featuring dual LAN & online modes, a dedicated live scoreboard TV display (tv.html), and Vercel deployment.",
+        },
+      },
+      {
+        index: "06",
+        period: { ar: "2026", en: "2026" },
+        tag: { ar: "PYTHON · PYSIDE6 · SQLITE", en: "PYTHON · PYSIDE6 · SQLITE" },
+        title: {
+          ar: "تطوير نظام SEES Modern للمداولات والوثائق الجامعية",
+          en: "Engineering SEES Modern (LMD Deliberation & Document Suite)",
+        },
+        description: {
+          ar: "تحديث نظام SEES V3 القديم إلى تطبيق سطح مكتب مستقل (SEES_Modern.exe) بـ Python وPySide6 وSQLite مع ترحيل قواعد .mdb، محرك مداولات LMD مختبر عبر pytest، ورسم QPainter وJinja2 وتصدير PROGRES بصيغتي Word وPDF عبر python-docx وlxml وPyInstaller.",
+          en: "Modernized legacy SEES V3 (.mdb) into a standalone executable (SEES_Modern.exe) using Python, PySide6, SQLite, pytest-verified LMD deliberation, millimeter-exact QPainter rendering, Jinja2 templates, and PROGRES Word/PDF exports via python-docx, lxml, and PyInstaller.",
         },
       },
     ] as JourneyMilestone[],
