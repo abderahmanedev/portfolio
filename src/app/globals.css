@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg: #F4F3EE;
+  --surface: #FFFFFF;
+  --surface-recess: #ECEAE2;
+  --border: #DCD9D0;
+  --ink: #141413;
+  --muted: #66645D;
+  --accent: #D62828;
+  --accent-hover: #B51D1D;
+  --accent-tint: rgba(214, 40, 40, 0.06);
+  --grid-line: rgba(20, 20, 19, 0.045);
+}
+
+[data-theme="dark"] {
+  --bg: #0E0E0D;
+  --surface: #171715;
+  --surface-recess: #1F1F1C;
+  --border: #2A2A27;
+  --ink: #F2F0EA;
+  --muted: #8F8C84;
+  --accent: #E63946;
+  --accent-hover: #FF4D5A;
+  --accent-tint: rgba(230, 57, 70, 0.09);
+  --grid-line: rgba(242, 240, 234, 0.045);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-recess: var(--surface-recess);
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --font-arabic: var(--font-ibm-arabic);
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ibm-arabic), system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+html[lang="en"] body {
+  font-family: var(--font-ibm-arabic), var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+}
+
+html[lang="en"] .font-heading {
+  font-family: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+html[lang="ar"] .font-heading {
+  font-family: var(--font-ibm-arabic), system-ui, -apple-system, sans-serif;
+  letter-spacing: 0;
+}
+
+html.theme-transition body,
+html.theme-transition header,
+html.theme-transition section,
+html.theme-transition article,
+html.theme-transition footer {
+  transition: background-color 200ms ease-out, border-color 200ms ease-out, color 200ms ease-out;
+}
+
+/* Theme toggle icon visibility driven directly by [data-theme] to prevent hydration flash */
+.theme-icon-light {
+  display: block;
+}
+.theme-icon-dark {
+  display: none;
+}
+[data-theme="dark"] .theme-icon-light {
+  display: none;
+}
+[data-theme="dark"] .theme-icon-dark {
+  display: block;
+}
+
+/* Subtle Swiss architectural grid pattern for technical surfaces */
+.swiss-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #ffffff;
+}
