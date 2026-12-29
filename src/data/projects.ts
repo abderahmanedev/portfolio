@@ -69,134 +69,9 @@ export const projectCategories: ProjectCategoryFilter[] = [
 
 export const projectsData: ProjectItem[] = [
   {
-    id: "sees-modern",
-    slug: "sees-modern",
-    index: "01",
-    category: "web-python",
-    year: "2026",
-    metaTag: {
-      ar: "تطبيق سطح مكتب // LMD + PySide6",
-      en: "DESKTOP SYSTEM // LMD + PYSIDE6",
-    },
-    title: {
-      ar: "SEES Modern — تحديث نظام المداولات والوثائق الجامعية (LMD)",
-      en: "SEES Modern — LMD University Deliberation & Academic Document System",
-    },
-    summary: {
-      ar: "تطبيق سطح مكتب مستقل ثنائي اللغة بـ Python وPySide6 وSQLite لتحديث نظام SEES V3 القديم، مع محرك مداولات LMD وتوليد كشوف النقاط الرسمية ونموذج PROGRES بصيغتي Word وPDF.",
-      en: "Standalone bilingual desktop app built with Python, PySide6, and SQLite modernizing legacy SEES V3 (.mdb), featuring an LMD deliberation engine and official/PROGRES transcript generation (Word & PDF).",
-    },
-    role: {
-      ar: "مهندس ومطوّر النظام بالكامل (Desktop Software Engineer)",
-      en: "Sole Software Engineer & Architect",
-    },
-    stack: [
-      "Python",
-      "PySide6",
-      "SQLite",
-      "QPainter",
-      "Jinja2",
-      "python-docx",
-      "lxml",
-      "pytest",
-      "PyInstaller",
-    ],
-    problem: {
-      ar: "الاعتماد على المنظومة القديمة (SEES V3 / VB5 وAccess 97 بصيغة .mdb) يفرض قيوداً في التوافقية والحجم وسلامة البيانات، مع الحاجة إلى عزل صارم بين Historique وRésultats عبر أطوار الليسانس (L1–L3) والماستر (M1–M2) وإصدار وثائق رسمية ونماذج PROGRES بدقة طباعية عالية دون اتصال بالإنترنت.",
-      en: "Relying on the legacy administration stack (SEES V3 / VB5 & Access 97 .mdb databases) created compatibility, footprint, and maintenance bottlenecks while requiring strict isolation of Historique and Résultats across Licence (L1–L3) and Master (M1–M2) cohorts plus print-exact offline transcript exports.",
-    },
-    solution: {
-      ar: "مشروع هندسي متكامل لتحديث نظام تسيير المداولات الجامعية القديم (SEES V3 / VB5 & Access 97) إلى تطبيق سطح مكتب مستقل (SEES_Modern.exe). يشمل ترحيلاً كاملاً لقواعد بيانات .mdb إلى مخطط SQLite مطبّع بتقليص حجم يقارب 98% ودون فقدان أي بيانات، مع محرك مداولات وترتيب حسب الاستحقاق (MGC) بنظام LMD مختبر عبر pytest، وفصل دقيق لأطوار وسنوات الليسانس (L1–L3) والماستر (M1–M2) بين Historique وRésultats. يضم محرك تقارير متقدم يجمع قوالب Jinja2 الرسمية (Certificat de Scolarité بشعار جامعة بسكرة)، ورسماً شعاعياً بالمليمتر عبر QPainter لكشف النقاط التقليدي، ومحوّل كشوف نقاط بنمط PROGRES (FR/EN) باستنساخ قالب Word الرسمي وتصدير .docx و.pdf مع مترجم أكاديمي Offline وتاريخ إصدار ديناميكي.",
-      en: "End-to-end modernization of a legacy Algerian university administration system (SEES V3 / VB5 & Access 97) into a standalone executable (SEES_Modern.exe). Migrates legacy .mdb dossiers into a normalized SQLite schema (~98% size reduction, zero data loss), implements LMD deliberation and merit ranking (MGC) verified with pytest, and strictly isolates historical and active semesters across Licence (L1–L3) and Master (M1–M2) cohorts. Reporting combines Jinja2/QtPrintSupport official templates (borderless Certificat de Scolarité with bundled University of Biskra logo), millimeter-exact QPainter vector rendering for A4 landscape transcripts, and a template-cloning PROGRES converter (FR/EN) exporting .docx and .pdf with an offline academic course translator and dynamic issue dates.",
-    },
-    highlights: {
-      ar: [
-        "ترحيل قواعد بيانات Access 97 (.mdb) إلى SQLite بتقليص حجم ~98% ودون فقدان بيانات.",
-        "محرك مداولات وترتيب LMD (المعدلات، التعويض، الأرصدة، MGC) موثّق باختبارات pytest.",
-        "رسم شعاعي دقيق بالمليمتر عبر QPainter لكشوف النقاط عبر كامل المسار (S1–S6 للّيسانس وS1–S4 للماستر).",
-        "محوّل كشوف نقاط بنمط PROGRES (FR/EN) يصدر Word وPDF مع مترجم مقاييس أكاديمي دون إنترنت.",
-        "تحزيم كامل في ملف تنفيذي مستقل (SEES_Modern.exe) بواجهة ثنائية اللغة (العربية والفرنسية).",
-      ],
-      en: [
-        "Migrated legacy Access 97 (.mdb) databases to normalized SQLite with ~98% size reduction and 0% data loss.",
-        "Built an LMD deliberation & merit ranking (MGC) engine validated across 4-phase pytest test suites.",
-        "Engineered millimeter-exact QPainter vector rendering for multi-year transcripts (L1–L3 and M1–M2).",
-        "Developed a PROGRES template-cloning converter (FR/EN) exporting .docx & .pdf with an offline course translator.",
-        "Packaged into a self-contained Windows executable (SEES_Modern.exe) with bilingual FR (LTR) / AR (RTL) UI.",
-      ],
-    },
-    image: "/projects/sees-modern.jpg",
-    liveUrl: "",
-    repoUrl: "",
-    caseStudy: [
-      {
-        type: "text",
-        heading: {
-          ar: "لماذا بنيت هذا البرنامج؟",
-          en: "Why I Built This",
-        },
-        body: {
-          ar: "كان البرنامج القديم في الإدارة يعمل على حواسيب Windows XP وWindows 7 فقط، لكن مع وصول أجهزة جديدة بنظامي Windows 10 و11 توقّف عن العمل تماماً عند نقله إليها، عدا عن تعقيد واجهته. لذلك بنيت بديلاً حديثاً يحافظ على نفس المضمون والوثائق الرسمية للنظام القديم، لكن بواجهة أبسط بكثير يفهمها أي موظف جديد خلال دقائق.",
-          en: "The old program at the department only ran on Windows XP and Windows 7 PCs. Once newer Windows 10 and 11 machines arrived, copying it over simply wouldn't run—on top of an interface that was hard to learn. I built this replacement to keep the same core workflow and official documents, just running natively on modern PCs and simple enough for any new staff member to pick up in minutes.",
-        },
-      },
-      {
-        type: "image",
-        src: "/projects/sees-2-welcome.JPG",
-        caption: {
-          ar: "شاشة البداية؛ تفتح ملفات النظام القديم (.mdb) مباشرة أو أي ملف محفوظ بصيغة SQLite.",
-          en: "Start screen—open saved SQLite dossiers or import legacy .mdb files directly.",
-        },
-      },
-      {
-        type: "image",
-        src: "/projects/sees-2-dashboard.jpg",
-        caption: {
-          ar: "عند فتح الملف تتوزّع الدفعات (L3 وM1 وM2) تلقائياً مع ملخص سريع لعدد الطلبة والنتائج.",
-          en: "Cohorts (L3, M1, M2) split automatically once a file is loaded, with a quick overview of student counts.",
-        },
-      },
-      {
-        type: "image",
-        src: "/projects/sees-3-impressions.jpg",
-        caption: {
-          ar: "قسم الطباعة لاستخراج كشوف النقاط والوثائق، مع خيار التصدير بنموذج PROGRES بصيغة Word أو PDF.",
-          en: "Printing section for transcripts and certificates, including direct Word/PDF export in the PROGRES layout.",
-        },
-      },
-      {
-        type: "image",
-        src: "/projects/sees-5-releve-pdf.jpg",
-        caption: {
-          ar: "مثال لكشف نقاط بالصيغة التقليدية مُخرَج مباشرة كملف PDF وجاهز للطباعة.",
-          en: "Sample classic-format transcript exported straight to PDF, ready to print.",
-        },
-      },
-      {
-        type: "image",
-        src: "/projects/sees-6-progres-pdf.jpg",
-        caption: {
-          ar: "نفس البيانات بصيغة PROGRES؛ السداسيان في صفحة واحدة مع ترجمة المقاييس تلقائياً دون إنترنت.",
-          en: "Same record in the PROGRES format—both semesters on one page with courses translated offline.",
-        },
-      },
-      {
-        type: "text",
-        heading: {
-          ar: "شكر خاص",
-          en: "Thanks",
-        },
-        body: {
-          ar: "شكر خاص لعمال مصلحة التدريس على تعاونهم وتوفيرهم كل التفاصيل والتوضيحات التي احتجتها أثناء بناء البرنامج وتجربته.",
-          en: "Special thanks to the Teaching Office staff (مصلحة التدريس) for their help and feedback while building and testing this.",
-        },
-      },
-    ],
-  },
-  {
     id: "py-challenge-2026",
     slug: "py-challenge-2026",
-    index: "02",
+    index: "01",
     category: "web-python",
     year: "2026",
     metaTag: {
@@ -243,7 +118,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: "litenpc",
     slug: "litenpc",
-    index: "03",
+    index: "02",
     category: "minecraft",
     year: "2025",
     metaTag: {
@@ -290,7 +165,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: "autoxrayshield",
     slug: "autoxrayshield",
-    index: "04",
+    index: "03",
     category: "minecraft",
     year: "2025",
     metaTag: {
@@ -337,7 +212,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: "brandhud",
     slug: "brandhud",
-    index: "05",
+    index: "04",
     category: "minecraft",
     year: "2025",
     metaTag: {
@@ -384,7 +259,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: "holobuild",
     slug: "holobuild",
-    index: "06",
+    index: "05",
     category: "minecraft",
     year: "2025",
     metaTag: {
@@ -431,7 +306,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: "chestmemory",
     slug: "chestmemory",
-    index: "07",
+    index: "06",
     category: "minecraft",
     year: "2025",
     metaTag: {
@@ -478,7 +353,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: "safezonemap",
     slug: "safezonemap",
-    index: "08",
+    index: "07",
     category: "minecraft",
     year: "2025",
     metaTag: {

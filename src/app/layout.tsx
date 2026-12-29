@@ -60,7 +60,6 @@ export const metadata: Metadata = {
     "Mohamed Khider University of Biskra",
     "جامعة محمد خيضر بسكرة",
     "Biskra",
-    "SEES Modern",
     "PY-CHALLENGE 2026",
     "Python Desktop Apps",
     "PySide6",

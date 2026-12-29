@@ -512,12 +512,12 @@ export const siteConfig = {
         period: { ar: "2026", en: "2026" },
         tag: { ar: "PYTHON · PYSIDE6 · SQLITE", en: "PYTHON · PYSIDE6 · SQLITE" },
         title: {
-          ar: "تطوير برنامج SEES Modern لإدارة المداولات والوثائق الجامعية",
-          en: "Building SEES Modern (LMD Deliberation & Document App)",
+          ar: "تطوير تطبيقات سطح مكتب وأدوات عملية بـ Python وPySide6",
+          en: "Building Desktop Software & Practical Tools",
         },
         description: {
-          ar: "بناء تطبيق سطح مكتب مستقل (SEES_Modern.exe) بـ Python وPySide6 وSQLite لتعويض نظام SEES V3 القديم على Windows 10 و11، مع محرك مداولات LMD مختبر بـ pytest وإخراج كشوف النقاط الرسمية ونموذج PROGRES بصيغتي Word وPDF.",
-          en: "Replaced legacy SEES V3 (.mdb) with a standalone desktop app (SEES_Modern.exe) in Python, PySide6, and SQLite—featuring pytest-verified LMD deliberation, QPainter transcripts, and PROGRES Word/PDF exports.",
+          ar: "تطوير تطبيقات سطح مكتب مستقلة على Windows باستخدام Python وPySide6 وSQLite لتسهيل المهام اليومية وإدارة البيانات المحلية دون تعقيد.",
+          en: "Developing standalone Windows desktop software and practical tools using Python, PySide6, and SQLite—focused on clear interfaces and reliable local data workflows.",
         },
       },
     ] as JourneyMilestone[],
