@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { usePreferences } from "@/context/PreferencesContext";
@@ -10,18 +11,30 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
-    { href: "#about", label: pickText(siteConfig.nav.about, lang) },
-    { href: "#projects", label: pickText(siteConfig.nav.projects, lang) },
-    { href: "#stack", label: pickText(siteConfig.nav.stack, lang) },
-    { href: "#journey", label: pickText(siteConfig.nav.journey, lang) },
-    { href: "#contact", label: pickText(siteConfig.nav.contact, lang) },
+    { href: "/#about", tag: "#about", label: pickText(siteConfig.nav.about, lang) },
+    {
+      href: "/#projects",
+      tag: "#projects",
+      label: pickText(siteConfig.nav.projects, lang),
+    },
+    { href: "/#stack", tag: "#stack", label: pickText(siteConfig.nav.stack, lang) },
+    {
+      href: "/#journey",
+      tag: "#journey",
+      label: pickText(siteConfig.nav.journey, lang),
+    },
+    {
+      href: "/#contact",
+      tag: "#contact",
+      label: pickText(siteConfig.nav.contact, lang),
+    },
   ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <a
-          href="#top"
+        <Link
+          href="/#top"
           className="inline-flex items-center gap-2.5 text-[var(--ink)] hover:opacity-85 transition-opacity shrink-0"
         >
           <span
@@ -31,20 +44,17 @@ export function Header() {
           <span className="font-mono text-sm font-medium tracking-[0.14em] uppercase">
             {siteConfig.brandMark}
           </span>
-        </a>
+        </Link>
 
-        <nav
-          aria-label="Primary"
-          className="hidden md:flex items-center gap-7"
-        >
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-7">
           {navLinks.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="text-sm font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors relative py-1 after:content-[''] after:absolute after:inset-x-0 after:bottom-0 after:h-[1px] after:bg-[var(--accent)] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 after:origin-center"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -115,7 +125,7 @@ export function Header() {
         >
           <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col divide-y divide-[var(--border)]">
             {navLinks.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
@@ -123,9 +133,9 @@ export function Header() {
               >
                 <span>{item.label}</span>
                 <span className="font-mono text-xs text-[var(--muted)]">
-                  {item.href}
+                  {item.tag}
                 </span>
-              </a>
+              </Link>
             ))}
           </div>
         </nav>

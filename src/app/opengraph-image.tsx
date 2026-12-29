@@ -92,7 +92,7 @@ export default function OpenGraphImage() {
               color: "#66645D",
             }}
           >
-            Web Apps, Python Automation Tools, Java Minecraft Plugins & Mods, PLC Prototypes, and ~25K Student Tech Community.
+            Desktop Apps, Web Tools, Game Modding, PC Hardware Diagnostics & ~25K Student Tech Community.
           </div>
         </div>
 

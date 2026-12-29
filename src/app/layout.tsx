@@ -32,10 +32,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F4F3EE" },
-    { media: "(prefers-color-scheme: dark)", color: "#0E0E0D" },
-  ],
+  themeColor: "#0E0E0D",
 };
 
 const siteUrl =
@@ -49,11 +46,11 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "المهندس عبد الرحمان | Eng Abderrahmane — Portfolio",
+    default: "Eng Abderrahmane | المهندس عبد الرحمان — Portfolio",
     template: "%s | Eng Abderrahmane",
   },
   description:
-    "طالب آلية وإعلام آلي صناعي بجامعة محمد خيضر بسكرة، مطوّر برمجيات وأنظمة أتمتة، وصانع محتوى تقني. Automation & Industrial Computing student at Mohamed Khider University of Biskra building web platforms, Python automation tools, and Java Minecraft plugins & mods.",
+    "طالب آلية وإعلام آلي صناعي بجامعة محمد خيضر بسكرة؛ أبني تطبيقات سطح المكتب والويب، تعديلات الألعاب، وأعمل على تشخيص وإصلاح الهاردوير والمحتوى التقني. Automation & Industrial Computing student at Mohamed Khider University of Biskra building desktop apps, web tools, game mods, and PC hardware solutions.",
   keywords: [
     "Eng Abderrahmane",
     "المهندس عبد الرحمان",
@@ -63,10 +60,12 @@ export const metadata: Metadata = {
     "Mohamed Khider University of Biskra",
     "جامعة محمد خيضر بسكرة",
     "Biskra",
+    "SEES Modern",
     "PY-CHALLENGE 2026",
-    "Minecraft Paper Plugin",
-    "Fabric Mod",
-    "Python Automation",
+    "Python Desktop Apps",
+    "PySide6",
+    "Game Modding",
+    "PC Hardware Diagnostics",
   ],
   authors: [
     {
@@ -77,18 +76,18 @@ export const metadata: Metadata = {
   creator: "Eng Abderrahmane",
   openGraph: {
     type: "website",
-    locale: "ar_DZ",
-    alternateLocale: ["en_US"],
-    title: "المهندس عبد الرحمان | Eng Abderrahmane — Portfolio",
+    locale: "en_US",
+    alternateLocale: ["ar_DZ"],
+    title: "Eng Abderrahmane | المهندس عبد الرحمان — Portfolio",
     description:
-      "Automation & Industrial Computing student at Mohamed Khider University of Biskra. Full-stack web apps, Python automation tools, Java Minecraft plugins & mods, and ~25K student tech community.",
+      "Automation & Industrial Computing student at Mohamed Khider University of Biskra. Building desktop software, web tools, game mods, and PC hardware troubleshooting.",
     siteName: "Eng Abderrahmane",
   },
   twitter: {
     card: "summary_large_image",
     title: "المهندس عبد الرحمان | Eng Abderrahmane",
     description:
-      "Automation & Industrial Computing · Full-Stack Web, Python Automation, Java (Paper/Fabric) & Tech Education.",
+      "Automation & Industrial Computing Student • Desktop & Web Software, Game Modding, PC Hardware & Tech Content.",
   },
   robots: {
     index: true,
@@ -96,19 +95,20 @@ export const metadata: Metadata = {
   },
 };
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem("abderrahmane-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}}catch(e){}})();`;
+const preferencesInitScript = `(function(){try{var r=document.documentElement;var t=localStorage.getItem("abderrahmane-theme");if(t==="light"){r.classList.remove("dark");r.setAttribute("data-theme","light");r.style.colorScheme="light";}else{r.classList.add("dark");r.setAttribute("data-theme","dark");r.style.colorScheme="dark";}var l=localStorage.getItem("abderrahmane-lang");if(l==="ar"){r.lang="ar";r.dir="rtl";}else{r.lang="en";r.dir="ltr";}}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="ar"
-      dir="rtl"
-      data-theme="light"
+      lang="en"
+      dir="ltr"
+      data-theme="dark"
+      style={{ colorScheme: "dark" }}
       suppressHydrationWarning
-      className={`${ibmPlexSansArabic.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
+      className={`dark ${ibmPlexSansArabic.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: preferencesInitScript }} />
       </head>
       <body className="min-h-screen flex flex-col">
         <PreferencesProvider>

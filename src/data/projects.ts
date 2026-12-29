@@ -1,19 +1,27 @@
 import type { BilingualText } from "@/data/site";
 
-export type ProjectCategory =
-  | "web-python"
-  | "minecraft"
-  | "automation"
-  | "content";
+export type ProjectCategory = "web-python" | "minecraft";
+
+export type CaseStudyBlock =
+  | { type: "text"; heading?: BilingualText; body: BilingualText }
+  | { type: "image"; src: string; caption?: BilingualText }
+  | {
+    type: "video";
+    youtubeUrl?: string;
+    src?: string;
+    caption?: BilingualText;
+  };
 
 export interface ProjectItem {
   id: string;
+  slug: string;
   index: string;
   category: ProjectCategory;
   year: string;
   metaTag: BilingualText;
   title: BilingualText;
   summary: BilingualText;
+  fullDescription?: BilingualText;
   role: BilingualText;
   stack: string[];
   problem: BilingualText;
@@ -22,6 +30,11 @@ export interface ProjectItem {
     ar: string[];
     en: string[];
   };
+  /**
+   * Optional modular case study stream rendered sequentially on `/projects/[slug]`.
+   * Add `{ type: "text" }`, `{ type: "image" }`, or `{ type: "video" }` blocks below.
+   */
+  caseStudy?: CaseStudyBlock[];
   /**
    * Optional local screenshot path placed inside `public/projects/`,
    * e.g., "/projects/py-challenge.png".
@@ -46,25 +59,18 @@ export const projectCategories: ProjectCategoryFilter[] = [
   },
   {
     id: "web-python",
-    label: { ar: "ويب وبايثون", en: "Web & Python" },
+    label: { ar: "تطبيقات وويب", en: "Apps & Web" },
   },
   {
     id: "minecraft",
-    label: { ar: "تطوير ماينكرافت", en: "Minecraft Dev" },
-  },
-  {
-    id: "automation",
-    label: { ar: "أتمتة وهندسة", en: "Automation" },
-  },
-  {
-    id: "content",
-    label: { ar: "محتوى وورشات", en: "Content & Workshops" },
+    label: { ar: "تعديلات الألعاب", en: "Game Modding" },
   },
 ];
 
 export const projectsData: ProjectItem[] = [
   {
     id: "sees-modern",
+    slug: "sees-modern",
     index: "01",
     category: "web-python",
     year: "2026",
@@ -119,63 +125,129 @@ export const projectsData: ProjectItem[] = [
         "Packaged into a self-contained Windows executable (SEES_Modern.exe) with bilingual FR (LTR) / AR (RTL) UI.",
       ],
     },
-    image: "",
+    image: "/projects/sees-modern.jpg",
     liveUrl: "",
     repoUrl: "",
+    caseStudy: [
+      {
+        type: "text",
+        heading: {
+          ar: "لماذا بنيت هذا البرنامج؟",
+          en: "Why I Built This",
+        },
+        body: {
+          ar: "كان البرنامج القديم في الإدارة يعمل على حواسيب Windows XP وWindows 7 فقط، لكن مع وصول أجهزة جديدة بنظامي Windows 10 و11 توقّف عن العمل تماماً عند نقله إليها، عدا عن تعقيد واجهته. لذلك بنيت بديلاً حديثاً يحافظ على نفس المضمون والوثائق الرسمية للنظام القديم، لكن بواجهة أبسط بكثير يفهمها أي موظف جديد خلال دقائق.",
+          en: "The old program at the department only ran on Windows XP and Windows 7 PCs. Once newer Windows 10 and 11 machines arrived, copying it over simply wouldn't run—on top of an interface that was hard to learn. I built this replacement to keep the same core workflow and official documents, just running natively on modern PCs and simple enough for any new staff member to pick up in minutes.",
+        },
+      },
+      {
+        type: "image",
+        src: "/projects/sees-2-welcome.JPG",
+        caption: {
+          ar: "شاشة البداية؛ تفتح ملفات النظام القديم (.mdb) مباشرة أو أي ملف محفوظ بصيغة SQLite.",
+          en: "Start screen—open saved SQLite dossiers or import legacy .mdb files directly.",
+        },
+      },
+      {
+        type: "image",
+        src: "/projects/sees-2-dashboard.jpg",
+        caption: {
+          ar: "عند فتح الملف تتوزّع الدفعات (L3 وM1 وM2) تلقائياً مع ملخص سريع لعدد الطلبة والنتائج.",
+          en: "Cohorts (L3, M1, M2) split automatically once a file is loaded, with a quick overview of student counts.",
+        },
+      },
+      {
+        type: "image",
+        src: "/projects/sees-3-impressions.jpg",
+        caption: {
+          ar: "قسم الطباعة لاستخراج كشوف النقاط والوثائق، مع خيار التصدير بنموذج PROGRES بصيغة Word أو PDF.",
+          en: "Printing section for transcripts and certificates, including direct Word/PDF export in the PROGRES layout.",
+        },
+      },
+      {
+        type: "image",
+        src: "/projects/sees-5-releve-pdf.jpg",
+        caption: {
+          ar: "مثال لكشف نقاط بالصيغة التقليدية مُخرَج مباشرة كملف PDF وجاهز للطباعة.",
+          en: "Sample classic-format transcript exported straight to PDF, ready to print.",
+        },
+      },
+      {
+        type: "image",
+        src: "/projects/sees-6-progres-pdf.jpg",
+        caption: {
+          ar: "نفس البيانات بصيغة PROGRES؛ السداسيان في صفحة واحدة مع ترجمة المقاييس تلقائياً دون إنترنت.",
+          en: "Same record in the PROGRES format—both semesters on one page with courses translated offline.",
+        },
+      },
+      {
+        type: "text",
+        heading: {
+          ar: "شكر خاص",
+          en: "Thanks",
+        },
+        body: {
+          ar: "شكر خاص لعمال مصلحة التدريس على تعاونهم وتوفيرهم كل التفاصيل والتوضيحات التي احتجتها أثناء بناء البرنامج وتجربته.",
+          en: "Special thanks to the Teaching Office staff (مصلحة التدريس) for their help and feedback while building and testing this.",
+        },
+      },
+    ],
   },
   {
     id: "py-challenge-2026",
+    slug: "py-challenge-2026",
     index: "02",
     category: "web-python",
     year: "2026",
     metaTag: {
-      ar: "منصة مسابقات متكاملة // LAN + ONLINE",
-      en: "FULL-STACK COMPETITION // LAN + ONLINE",
+      ar: "تطبيق ويب // LAN + أونلاين",
+      en: "WEB APP // LAN + ONLINE",
     },
     title: {
       ar: "منصة PY-CHALLENGE 2026",
       en: "PY-CHALLENGE 2026 Platform",
     },
     summary: {
-      ar: "تطبيق ويب متكامل لإدارة مسابقات بايثون بوضعَي الشبكة المحلية والإنترنت، مع شاشة عرض مباشرة للقاعات (tv.html) ونشر على Vercel.",
-      en: "Full-stack web competition platform supporting LAN and online modes, a dedicated live hall display (tv.html), and Vercel deployment.",
+      ar: "منصة ويب لإدارة مسابقات البرمجة بوضعَي الشبكة المحلية (LAN) والإنترنت، مع شاشة عرض مباشرة للقاعات (tv.html) ونشر على Vercel.",
+      en: "Web competition app with both local LAN and online modes, a live scoreboard screen (tv.html), and Vercel deployment.",
     },
     role: {
-      ar: "مهندس النظام ومطور الواجهة والخلفية",
-      en: "Full-Stack Architect & Developer",
+      ar: "مطور التطبيق والواجهة",
+      en: "Full-Stack Developer",
     },
     stack: ["Web App", "Full-Stack", "LAN Sync", "tv.html", "Vercel"],
     problem: {
-      ar: "تحتاج المسابقات البرمجية الجامعية إلى نظام موثوق يعمل داخل الشبكة المحلية بدون اعتماد كلي على سرعة الإنترنت، مع لوحة نتائج فورية واضحة لجمهور المدرج.",
-      en: "Campus coding competitions need deterministic execution that works cleanly over a local LAN as well as online, paired with an unmistakable live scoreboard for auditorium projection.",
+      ar: "تحتاج مسابقات البرمجة في الجامعة إلى نظام يعمل بثبات على الشبكة المحلية حتى مع ضعف الإنترنت، مع شاشة نتائج واضحة تُعرض على جهاز العرض في القاعة.",
+      en: "University coding competitions need a system that runs reliably over a local LAN when Wi-Fi is spotty, paired with a clean live scoreboard for the room projector.",
     },
     solution: {
-      ar: "تم بناء منصة PY-CHALLENGE 2026 بهيكل يدعم الاتصال المحلي (LAN) والنشر السحابي عبر الإنترنت في آنٍ واحد، مع فصل شاشة الجمهور المستقلة (tv.html) لعرض الترتيب والمؤقتات في الزمن الحقيقي.",
-      en: "Engineered a dual-mode competition platform capable of running seamlessly on local event networks or deployed on Vercel, featuring an isolated projector/TV display endpoint (tv.html) for live standings and round timers.",
+      ar: "بنيت منصة PY-CHALLENGE 2026 لتعمل سواء على الشبكة المحلية (LAN) أو عبر الإنترنت على Vercel، مع صفحة مستقلة لشاشة العرض (tv.html) تعرض الترتيب والمؤقت مباشرة.",
+      en: "Built PY-CHALLENGE 2026 to work over a local event network (LAN) or hosted online on Vercel, with a separate display page (tv.html) showing live standings and timers.",
     },
     highlights: {
       ar: [
-        "وضع تشغيل مزدوج: شبكة محلية (LAN) للفعاليات الحضورية + وضع أونلاين.",
-        "شاشة عرض مخصصة للبث داخل القاعات (tv.html) بتباين عالٍ.",
-        "بنية قابلة للنشر الفوري بدون تعقيد على Vercel.",
+        "وضع تشغيل مزدوج: شبكة محلية (LAN) للقاعات + وضع أونلاين.",
+        "شاشة عرض مخصصة للبث داخل المدرج أو القاعة (tv.html).",
+        "جاهزة للنشر المباشر على Vercel بدون إعدادات معقدة.",
       ],
       en: [
-        "Dual-mode operation: local LAN mode for live rooms plus online cloud mode.",
-        "Dedicated live hall/TV spectator view (tv.html) optimized for auditorium displays.",
-        "Zero-friction deployment architecture targeting Vercel.",
+        "Works in both local LAN mode for live rooms and online mode.",
+        "Dedicated hall/TV spectator view (tv.html) for projectors.",
+        "Deployed cleanly on Vercel with minimal setup.",
       ],
     },
-    image: "",
+    image: "/projects/py3.jpg",
     liveUrl: "",
     repoUrl: "",
   },
   {
     id: "litenpc",
+    slug: "litenpc",
     index: "03",
     category: "minecraft",
     year: "2025",
     metaTag: {
-      ar: "إضافة Paper // تفاعل خفيف",
+      ar: "إضافة Paper // شخصيات خفيفة",
       en: "PAPER PLUGIN // LIGHTWEIGHT NPC",
     },
     title: {
@@ -183,32 +255,32 @@ export const projectsData: ProjectItem[] = [
       en: "LiteNPC",
     },
     summary: {
-      ar: "إضافة Java خفيفة لخوادم ماينكرافت Paper لإنشاء شخصيات تفاعلية مخصصة بأقل استهلاك ممكن لموارد الخادم.",
-      en: "Lightweight Minecraft Paper Java plugin for custom interactive NPCs engineered for minimal server tick overhead.",
+      ar: "إضافة Java خفيفة لخوادم Paper لإنشاء شخصيات NPC تفاعلية بأقل استهلاك لموارد الخادم.",
+      en: "Lightweight Java plugin for Paper servers to create interactive NPCs without slowing down server ticks.",
     },
     role: {
-      ar: "مطور Java وأنظمة خوادم Paper",
+      ar: "مطور إضافات Java / Paper",
       en: "Java & Paper Plugin Developer",
     },
     stack: ["Java", "Paper API", "Entity Packets", "YAML Config"],
     problem: {
-      ar: "العديد من إضافات الشخصيات الافتراضية تضيف أعباءً ثقيلة على دورات الخادم (TPS) وتتعقد إعداداتها في الخوادم المتوسطة والصغيرة.",
-      en: "Heavyweight NPC plugins frequently introduce unnecessary tick overhead, bloated dependencies, and complex setup for lean multiplayer servers.",
+      ar: "العديد من إضافات الشخصيات الافتراضية تستهلك موارد كبيرة من الخادم وتثقل الإعدادات في الخوادم الصغيرة والمتوسطة.",
+      en: "Many NPC plugins add heavy tick loops and complicated setup for smaller multiplayer servers that only need simple interactive characters.",
     },
     solution: {
-      ar: "تصميم إضافة LiteNPC ببنية نظيفة تركز على تفاعلات النقر، الأوامر، والحوارات المخصصة بدون كائنات ثقيلة تستهلك المعالج.",
-      en: "Designed a clean Paper plugin focused on responsive click interactions, command bindings, and customizable NPC profiles without heavy AI tick loops.",
+      ar: "بنيت إضافة تركز على الأساسيات: نقرات التفاعل، تنفيذ الأوامر، والحوارات عبر إعدادات بسيطة دون تحميل الخادم بكائنات ثقيلة.",
+      en: "Built a lean Paper plugin focused on click triggers, command bindings, and customizable NPC profiles stored in straightforward YAML configs.",
     },
     highlights: {
       ar: [
-        "أثر منخفض للغاية على أداء الخادم واستقرار معدل TPS.",
-        "ربط مرن للتفاعلات بالأوامر والرسائل المنسّقة.",
-        "تهيئة نظيفة وبسيطة لمديري الخوادم.",
+        "استهلاك خفيف يحافظ على استقرار معدل TPS.",
+        "ربط مباشر للتفاعل بالأوامر والرسائل المنسقة.",
+        "ملفات إعداد واضحة وسهلة التعديل لمديري الخوادم.",
       ],
       en: [
-        "Minimal server footprint designed to keep TPS stable under load.",
-        "Flexible interaction hooks for commands and formatted player prompts.",
-        "Clean configuration structure tailored for fast server deployment.",
+        "Low server overhead to help keep TPS stable.",
+        "Direct click hooks for commands and formatted player messages.",
+        "Simple YAML configuration for quick server setup.",
       ],
     },
     image: "/projects/litenpc.jpg",
@@ -217,44 +289,45 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: "autoxrayshield",
+    slug: "autoxrayshield",
     index: "04",
     category: "minecraft",
     year: "2025",
     metaTag: {
-      ar: "إضافة Paper // حماية استكشافية",
-      en: "PAPER PLUGIN // HEURISTIC SHIELD",
+      ar: "إضافة Paper // حماية التعدين",
+      en: "PAPER PLUGIN // ANTI-XRAY",
     },
     title: {
       ar: "إضافة AutoXrayShield",
       en: "AutoXrayShield",
     },
     summary: {
-      ar: "محرك استكشافي صديق لأداء الخادم بلغة Java لكشف سلوكيات التعدين غير المشروعة (Anti-Xray) وتنبيه المشرفين بدقة.",
-      en: "Server-friendly Java heuristic engine for Paper servers to detect suspicious X-Ray mining patterns with minimal performance cost.",
+      ar: "إضافة لخوادم Paper بلغة Java تراقب أنماط التعدين لاكتشاف حالات X-Ray المحتملة وتنبيه المشرفين دون إثقال الخادم.",
+      en: "Paper server plugin in Java that flags suspicious X-Ray mining patterns for staff without heavy packet obfuscation.",
     },
     role: {
-      ar: "مهندس أنظمة الحماية والتحليل السلوكي",
-      en: "Plugin Architect & Heuristic Engineer",
+      ar: "مطور إضافات خوادم Java",
+      en: "Java Server Plugin Developer",
     },
     stack: ["Java", "Paper API", "Heuristics", "Async Alerts"],
     problem: {
-      ar: "طرق إخفاء الخامات التقليدية عبر الحزم تستهلك الذاكرة والمعالج، بينما يضيع المشرفون في تنبيهات كاذبة متكررة.",
-      en: "Packet-level ore obfuscation can strain CPU and bandwidth, while naive block-count triggers flood staff with false positives.",
+      ar: "إخفاء الخامات عبر تعديل حزم الشبكة يضغط على المعالج والشبكة، بينما العد البسيط للكتل يعطي الكثير من الإنذارات الكاذبة.",
+      en: "Packet-level ore hiding can tax server CPU and bandwidth, while simple block counters flood moderators with false alarms.",
     },
     solution: {
-      ar: "بناء محرك استكشافي (Heuristic Engine) يراقب أنماط الحفر، نسبة الخامات النادرة، وتغير المسارات عبر الزمن دون تعديل حزم العالم الثقيلة.",
-      en: "Built an event-driven heuristic engine that evaluates mining trajectories, ore ratios, and time-window thresholds without taxing chunk packet streaming.",
+      ar: "طورت نظام فحص يتابع مسار الحفر ونسبة الخامات النادرة خلال نافذة زمنية محددة ليرسل تنبيهات واضحة للمشرفين.",
+      en: "Wrote a pattern-based detector that checks mining paths, rare-ore ratios, and time windows to alert moderators accurately.",
     },
     highlights: {
       ar: [
-        "تحليل سلوكي ذكي يقلل التنبيهات الكاذبة.",
-        "تأثير شبه معدوم على الشبكة ومعالج الخادم مقارنة بحلول Packet Obfuscation.",
-        "سجلات وتنبيهات فورية مرتبة لفريق الإشراف.",
+        "فحص يعتمد على مسار الحفر ونسب الخامات لتقليل الإنذارات الكاذبة.",
+        "أخف على الخادم والشبكة من حلول تعديل الحزم الثقيلة.",
+        "تنبيهات وسجلات واضحة لفريق الإشراف.",
       ],
       en: [
-        "Trajectory and ratio-based heuristics minimizing false-positive flags.",
-        "Server-friendly footprint avoiding heavy chunk packet rewriting.",
-        "Clear, structured alert logs for moderation staff.",
+        "Checks mining paths and ore ratios to reduce false positives.",
+        "Avoids heavy chunk packet rewriting on the server.",
+        "Readable alert logs for server staff.",
       ],
     },
     image: "/projects/AutoXrayShield.webp",
@@ -263,44 +336,45 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: "brandhud",
+    slug: "brandhud",
     index: "05",
     category: "minecraft",
     year: "2025",
     metaTag: {
-      ar: "إضافة Paper // واجهة عرض مخصصة",
-      en: "PAPER PLUGIN // CUSTOM HUD",
+      ar: "إضافة Paper // واجهة عرض",
+      en: "PAPER PLUGIN // HUD OVERLAY",
     },
     title: {
       ar: "إضافة BrandHUD",
       en: "BrandHUD",
     },
     summary: {
-      ar: "إضافة واجهة معلومات نظيفة (Custom HUD Overlay) لخوادم ماينكرافت متعددة اللاعبين تعرض الهوية والمؤشرات دون تشويش بصري.",
-      en: "Clean custom HUD overlay plugin for Paper multiplayer servers delivering crisp server branding and status indicators without screen clutter.",
+      ar: "إضافة خفيفة لخوادم Paper تعرض اسم الخادم وبعض المؤشرات الأساسية في واجهة اللاعب دون تشويش على اللعب.",
+      en: "Simple Paper plugin that displays server branding and basic status info in the player HUD without cluttering the screen.",
     },
     role: {
-      ar: "مطور واجهات خوادم Java",
-      en: "Java HUD & Server Developer",
+      ar: "مطور إضافات Java",
+      en: "Java Plugin Developer",
     },
     stack: ["Java", "Paper API", "Adventure / BossBar", "ActionBar HUD"],
     problem: {
-      ar: "معظم الخوادم تعتمد على لوحات جانبية مزدحمة تحجب مساحة الرؤية وتشتت اللاعبين أثناء اللعب.",
-      en: "Traditional scoreboard sidebars often crowd the viewport and distract players with redundant visual noise.",
+      ar: "اللوحات الجانبية الطويلة في كثير من الخوادم تحجب جزءاً كبيراً من الشاشة وتشتت اللاعبين.",
+      en: "Tall scoreboard sidebars often take up too much screen space and distract players.",
     },
     solution: {
-      ar: "تطوير نظام عرض مدمج وأنيق يوظف عناصر الواجهة الأصلية بطريقة متوازنة لعرض اسم الخادم والمعلومات الأساسية بأسلوب تحريري واضح.",
-      en: "Implemented a minimal, structured overlay engine leveraging native client channels to keep status telemetry crisp and unobtrusive.",
+      ar: "بنيت إضافة تعرض اسم الخادم والمعلومات الأساسية عبر قنوات الواجهة المدمجة في اللعبة بشكل مرتب وخفيف.",
+      en: "Built a clean HUD overlay using native client channels so server info stays readable without extra mods.",
     },
     highlights: {
       ar: [
-        "عرض منضبط لهوية الخادم والمعلومات الحيوية بدون ازدحام.",
-        "تحديثات متزامنة وخفيفة للمشتركين عبر حزم قياسية.",
-        "توافق تام مع اللاعبين دون الحاجة لتحميل مودات إضافية.",
+        "عرض مدمج ومرتب لهوية الخادم والمعلومات الأساسية.",
+        "تحديثات خفيفة متوافقة مع دورات الخادم.",
+        "يعمل مع عملاء اللعبة العاديين دون الحاجة لمودات.",
       ],
       en: [
-        "Uncluttered HUD layout highlighting essential server telemetry.",
-        "Lightweight update cycles aligned with server tick pacing.",
-        "Works out-of-the-box for vanilla clients connecting to Paper.",
+        "Compact layout for server branding and key info.",
+        "Lightweight updates aligned with server ticks.",
+        "Works directly for vanilla clients on Paper.",
       ],
     },
     image: "/projects/BrandHUD.jpg",
@@ -309,11 +383,12 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: "holobuild",
+    slug: "holobuild",
     index: "06",
     category: "minecraft",
     year: "2025",
     metaTag: {
-      ar: "مود Fabric // بناء هولوغرافي متعدد",
+      ar: "مود Fabric // معاينة البناء",
       en: "FABRIC MOD // HOLOGRAPHIC BUILDER",
     },
     title: {
@@ -321,32 +396,32 @@ export const projectsData: ProjectItem[] = [
       en: "Holobuild",
     },
     summary: {
-      ar: "أداة بناء وتحديد هولوغرافية متعددة الهياكل على منصة Fabric لتخطيط المخططات والمباني بدقة قبل التنفيذ.",
-      en: "Minecraft Fabric mod for multi-structure holographic building, spatial selection, and blueprint alignment.",
+      ar: "مود Fabric يساعد في البناء عبر معاينة مخططات هولوغرافية لعدة هياكل مع أدوات تحديد ومحاذاة داخل العالم.",
+      en: "Fabric mod for previewing and aligning multiple holographic build schematics directly in the world.",
     },
     role: {
-      ar: "مطور مودات Fabric والرسوميات",
-      en: "Fabric Mod & Rendering Developer",
+      ar: "مطور مودات Fabric",
+      en: "Fabric Mod Developer",
     },
     stack: ["Java", "Fabric API", "World Rendering", "Spatial Selection"],
     problem: {
-      ar: "تنسيق عدة مبانٍ متجاورة وتكرار التصاميم بدقة فراغية يتطلب معاينة بصرية متعددة الهياكل في نفس المشهد.",
-      en: "Coordinating multiple structures across a build zone requires simultaneous holographic previews and fast spatial selection controls.",
+      ar: "بناء أو تكرار عدة مبانٍ متجاورة يصبح أسهل بكثير عند معاينة المخططات معاً في نفس الوقت وتحديد حدودها بدقة.",
+      en: "Aligning several nearby builds is much easier when you can preview multiple schematics side by side and adjust selection bounds.",
     },
     solution: {
-      ar: "تطوير مود Holobuild لإدارة عدة مخططات هولوغرافية في آن واحد مع أدوات تحديد ومحاور محاذاة واضحة داخل العالم.",
-      en: "Built a multi-structure holographic projection system on Fabric with precision bounding selection and intuitive alignment tools.",
+      ar: "أضفت نظام عرض هولوغرافي على Fabric يدعم أكثر من هيكل في آن واحد مع أدوات تحديد ومحاذاة واضحة.",
+      en: "Implemented a multi-structure holographic preview system in Fabric with bounding selection and alignment controls.",
     },
     highlights: {
       ar: [
-        "دعم معاينة عدة هياكل هولوغرافية في وقت واحد.",
-        "أدوات تحديد فراغية دقيقة لتسريع مشاريع البناء.",
-        "تصيير بصري نظيف يميّز الطبقات دون حجب الرؤية.",
+        "معاينة عدة مخططات هولوغرافية في نفس المشهد.",
+        "أدوات تحديد فراغية لتسريع البناء وتكرار التصاميم.",
+        "رسم واضح للطبقات دون حجب الرؤية أثناء اللعب.",
       ],
       en: [
-        "Simultaneous multi-structure holographic blueprint management.",
-        "Precision spatial selection tools for structured workflows.",
-        "Clean wireframe and ghost rendering with low frame overhead.",
+        "Manage multiple holographic previews at once.",
+        "Bounding selection tools to speed up building.",
+        "Clean ghost rendering that stays out of the way.",
       ],
     },
     image: "/projects/Holobuild.jpg",
@@ -355,44 +430,45 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: "chestmemory",
+    slug: "chestmemory",
     index: "07",
     category: "minecraft",
     year: "2025",
     metaTag: {
-      ar: "مود Fabric // فهرسة التخزين",
-      en: "FABRIC MOD // STORAGE INDEXING",
+      ar: "مود Fabric // البحث في الصناديق",
+      en: "FABRIC MOD // STORAGE SEARCH",
     },
     title: {
       ar: "مود ChestMemory",
       en: "ChestMemory",
     },
     summary: {
-      ar: "مود Fabric لفهرسة محتويات الصناديق محلياً واستدعاء مواقع العناصر بسرعة فائقة في المستودعات الكبيرة.",
-      en: "Minecraft Fabric mod providing custom storage indexing and quick-recall search across large chest rooms.",
+      ar: "مود Fabric يحفظ محتويات الصناديق التي تفتحها محلياً لتجد أي غرض بسرعة داخل مستودعات التخزين الكبيرة.",
+      en: "Fabric mod that indexes chest contents locally as you open them so you can locate stored items quickly.",
     },
     role: {
-      ar: "مطور مودات Fabric وهياكل البيانات",
-      en: "Fabric Mod & Data Indexing Developer",
+      ar: "مطور مودات Fabric",
+      en: "Fabric Mod Developer",
     },
     stack: ["Java", "Fabric API", "Local Cache", "Quick Recall UI"],
     problem: {
-      ar: "البحث اليدوي عن مورد محدد بين عشرات أو مئات الصناديق يضيع الوقت ويعطل وتيرة اللعب والبناء.",
-      en: "Manually scanning rows of chests in large storage halls wastes time and interrupts building sessions.",
+      ar: "البحث اليدوي عن غرض وسط عشرات الصناديق يضيع الوقت ويقطع التركيز أثناء البناء أو اللعب.",
+      en: "Opening dozens of chests one by one to find a single item wastes time in large storage rooms.",
     },
     solution: {
-      ar: "إنشاء فهرس ذكي يتذكر محتوى كل صندوق عند فتحه ويتيح استرجاع موقع أي عنصر فوراً عبر استعلام سريع ومؤشر اتجاهي واضح.",
-      en: "Created a client-side storage memory index that records container inventories on inspection and highlights matching chests on demand.",
+      ar: "صممت فهرساً محلياً يتذكر محتويات كل صندوق عند فتحه ويظهر لك موقع الصندوق المطلوب فوراً عند البحث.",
+      en: "Built a local index that remembers chest contents whenever you open them and highlights the matching chest on search.",
     },
     highlights: {
       ar: [
-        "فهرسة تلقائية لمحتوى الصناديق مع تحديث مستمر عند الفتح.",
-        "بحث فوري واسترجاع بصري لموقع الصندوق المستهدف.",
-        "تخزين خفيف وسريع الاستجابة بدون إبطاء العميل.",
+        "حفظ وتحديث تلقائي لمحتوى الصناديق عند فتحها.",
+        "بحث سريع يحدد الصندوق الذي يحتوي الغرض بصرياً.",
+        "تخزين محلي خفيف دون التأثير على الإطارات.",
       ],
       en: [
-        "Automatic snapshot indexing whenever containers are accessed.",
-        "Instant search and visual chest recall highlights.",
-        "Compact local index structure with zero frame drops.",
+        "Automatic local indexing as containers are opened.",
+        "Quick search that visually marks the target chest.",
+        "Lightweight client storage with smooth frame rates.",
       ],
     },
     image: "/projects/ChestMemory.jpg",
@@ -401,186 +477,49 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: "safezonemap",
+    slug: "safezonemap",
     index: "08",
     category: "minecraft",
     year: "2025",
     metaTag: {
-      ar: "مود Fabric // خريطة مصغّرة وكاملة",
-      en: "FABRIC MOD // MINIMAP & CAVE VIEW",
+      ar: "مود Fabric // خريطة مصغرة وكاملة",
+      en: "FABRIC MOD // MINIMAP & CAVES",
     },
     title: {
       ar: "مود SafeZoneMap",
       en: "SafeZoneMap",
     },
     summary: {
-      ar: "مود خريطة مصغّرة وشاملة لـ Fabric مع عرض طبقات الكهوف ومؤشرات نظيفة وواضحة للكائنات.",
-      en: "Smooth Fabric minimap and full-screen world map featuring cave layer rendering and clean entity indicators.",
+      ar: "مود خريطة مصغّرة وشاملة لـ Fabric مع وضع لعرض الكهوف ومؤشرات واضحة للكائنات القريبة.",
+      en: "Minimap and full-screen world map mod for Fabric featuring a cave layer mode and clear entity markers.",
     },
     role: {
-      ar: "مطور مودات Fabric والواجهات الرسومية",
-      en: "Fabric Mod & Map Rendering Developer",
+      ar: "مطور مودات Fabric",
+      en: "Fabric Mod Developer",
     },
     stack: ["Java", "Fabric API", "2D Chunk Canvas", "Entity Radar"],
     problem: {
-      ar: "كثيراً ما تعاني مودات الخرائط من تشوش المؤشرات أو تقطع الإطارات أثناء التنقل السريع أو استكشاف الكهوف العميقة.",
-      en: "Many map mods clutter the screen with noisy icons or suffer frame pacing dips during rapid chunk loading and cave exploration.",
+      ar: "بعض مودات الخرائط تزدحم بالأيقونات أو تسبب تقطعاً في الإطارات عند استكشاف الكهوف أو التنقل السريع.",
+      en: "Many map mods clutter the HUD with noisy icons or stutter when loading chunks and underground caves.",
     },
     solution: {
-      ar: "بناء مود SafeZoneMap بعرض سلس للخريطة المصغّرة والكاملة، مع تبديل ذكي لطبقة الكهوف ورموز منضبطة للكائنات.",
-      en: "Engineered a smooth tile-rendered minimap and full-screen map on Fabric with dedicated cave-depth slicing and crisp entity markers.",
+      ar: "بنيت مود خريطة مصغّرة وخريطة كاملة مع وضع خاص لطبقات الكهوف وأيقونات واضحة للكائنات.",
+      en: "Built a smooth minimap and full-screen map on Fabric with a dedicated cave-depth view and clean entity indicators.",
     },
     highlights: {
       ar: [
-        "انتقال سلس بين الخريطة المصغّرة والخريطة الكاملة.",
-        "وضع عرض خاص بالكهوف والطبقات تحت الأرض.",
-        "مؤشرات بصرية نظيفة تسهل التمييز السريع للكائنات.",
+        "تبديل سلس بين الخريطة المصغّرة والخريطة الكاملة.",
+        "وضع لعرض طبقات الكهوف تحت الأرض.",
+        "مؤشرات واضحة ومرتبة للكائنات دون تشويش.",
       ],
       en: [
-        "Fluid minimap and full-screen map navigation.",
+        "Smooth transition between minimap and full-screen map.",
         "Dedicated cave-view mode for underground exploration.",
-        "Clean, legible entity indicators without HUD clutter.",
+        "Legible entity markers without screen clutter.",
       ],
     },
     image: "/projects/SafeZoneMap.jpg",
     liveUrl: "",
-    repoUrl: "",
-  },
-  {
-    id: "python-automation-suite",
-    index: "09",
-    category: "web-python",
-    year: "2024–2026",
-    metaTag: {
-      ar: "أتمتة بايثون // أدوات سطح المكتب",
-      en: "PYTHON TOOLS // DESKTOP AUTOMATION",
-    },
-    title: {
-      ar: "أدوات الأتمتة بلغة بايثون",
-      en: "Python Desktop Automation Suite",
-    },
-    summary: {
-      ar: "أدوات سطح مكتب متعددة الخيوط بلغة بايثون باستخدام easygui وcolorama، مع تخزين معياري للحالة والبيانات في SQLite.",
-      en: "Multi-threaded Python desktop tools built with easygui and colorama, paired with modular SQLite data persistence.",
-    },
-    role: {
-      ar: "مطور أدوات وأتمتة بايثون",
-      en: "Python Automation & Tooling Developer",
-    },
-    stack: ["Python", "Threading", "SQLite", "easygui", "colorama", "CLI Tooling"],
-    problem: {
-      ar: "المهام المتكررة في معالجة الملفات وإدارة البيانات المحلية تستهلك جهداً يدوياً كبيراً عند غياب أدوات سريعة وواضحة التشغيل.",
-      en: "Repetitive file workflows and local data tasks drain time when tools lack concurrency, persistent state, and clear operator feedback.",
-    },
-    solution: {
-      ar: "تطوير أدوات بايثون تعتمد المعالجة متعددة الخيوط وواجهات سهلة (easygui / colorama) بهيكل وحدات منظم مع حفظ الحالة في قواعد SQLite.",
-      en: "Built concurrent Python utilities pairing clean terminal telemetry (colorama) and quick dialog prompts (easygui) with modular architecture backed by relational SQLite storage.",
-    },
-    highlights: {
-      ar: [
-        "معالجة متوازية (Multi-threading) لتسريع المهام الدفعية.",
-        "تجربة تشغيل واضحة للمستخدم النهائي عبر easygui ومخرجات ملونة عبر colorama.",
-        "حفظ موثوق للبيانات والسجلات في قواعد SQLite المحلية.",
-      ],
-      en: [
-        "Multi-threaded task pipelines for responsive batch automation.",
-        "Accessible operator flows combining easygui dialogs and colorama console states.",
-        "Modular local persistence backed by structured SQLite databases.",
-      ],
-    },
-    image: "",
-    liveUrl: "",
-    repoUrl: "",
-  },
-  {
-    id: "plc-embedded-prototypes",
-    index: "10",
-    category: "automation",
-    year: "2024–2026",
-    metaTag: {
-      ar: "أتمتة صناعية // نماذج PLC وArduino",
-      en: "INDUSTRIAL CONTROL // PLC & EMBEDDED",
-    },
-    title: {
-      ar: "نظام إشارات مرور PLC ونماذج مدمجة",
-      en: "PLC Traffic Control & Embedded Prototypes",
-    },
-    summary: {
-      ar: "تحكم في إشارات المرور بالاعتماد على الحساسات ومنطق PLC، محاكاة دوائر Arduino على Tinkercad، وتصميم مفاهيمي لطائرة مسيّرة أحادية.",
-      en: "Sensor-based PLC traffic light control logic, Arduino/Tinkercad circuit simulations, and a single-drone concept design.",
-    },
-    role: {
-      ar: "طالب ومصمم أنظمة آلية وتحكم",
-      en: "Automation & Control Systems Designer",
-    },
-    stack: ["PLC Logic", "Sensors", "Arduino", "Tinkercad", "Drone Concept"],
-    problem: {
-      ar: "ربط المنطق الصناعي التتابعي بالحساسات الواقعية يتطلب التحقق من التوقيت والأمان في بيئة محاكاة قبل التنفيذ الميداني.",
-      en: "Translating sequential industrial automation logic onto real-world sensors requires deterministic timing validation and circuit simulation prior to hardware assembly.",
-    },
-    solution: {
-      ar: "تصميم منطق تحكم ذكي لإشارات المرور يستجيب لحساسات الكثافة المرورية، وبناء محاكاة دوائر متكاملة في Tinkercad، مع وضع تصور هندسي لمنظومة طائرة مسيّرة أحادية.",
-      en: "Engineered sensor-triggered PLC traffic light sequencing, validated embedded wiring and sensor thresholds in Tinkercad/Arduino simulations, and drafted a single-drone structural concept.",
-    },
-    highlights: {
-      ar: [
-        "منطق تحكم مروري ديناميكي مرتبط بقراءات الحساسات والمؤقتات الصناعية.",
-        "اختبار الدوائر والبرمجيات المدمجة عبر Tinkercad وArduino.",
-        "دراسة تصميم مفاهيمي لمنظومة طائرة مسيّرة أحادية (Single-Drone Concept).",
-      ],
-      en: [
-        "Sensor-driven PLC traffic sequencing replacing rigid static timers.",
-        "Verified circuit logic and embedded code in Tinkercad/Arduino.",
-        "Single-drone architectural concept integrating propulsion and control layout.",
-      ],
-    },
-    image: "",
-    liveUrl: "",
-    repoUrl: "",
-  },
-  {
-    id: "content-campus-workshops",
-    index: "11",
-    category: "content",
-    year: "2024–2026",
-    metaTag: {
-      ar: "محتوى تقني // ورشات جامعية",
-      en: "TECH CONTENT // CAMPUS WORKSHOPS",
-    },
-    title: {
-      ar: "منصة المهندس عبد الرحمان والورشات الجامعية",
-      en: "Eng Abderrahmane & Campus Workshops",
-    },
-    summary: {
-      ar: "سلسلة ريلز ومنشورات تعليمية تتابعها نحو 25 ألف طالب على @eng_abderrahmane، وورشة PowerPoint بالمدرج 3 في فيفري 2026.",
-      en: "Educational reels and carousels reaching ~25K students on @eng_abderrahmane, alongside the Feb 2026 campus PowerPoint workshop.",
-    },
-    role: {
-      ar: "صانع محتوى تقني ومؤطّر ورشات",
-      en: "Tech Content Creator & Workshop Speaker",
-    },
-    stack: ["85+ Posts", "~25K Followers", "AI Workflows", "PowerPoint Workshop"],
-    problem: {
-      ar: "يواجه طلبة الجامعة صعوبة في ربط الدروس النظرية بأدوات الذكاء الاصطناعي العملية ومهارات العرض والتنظيم الأكاديمي.",
-      en: "University students often struggle to bridge theoretical coursework with practical AI productivity workflows and clear presentation design.",
-    },
-    solution: {
-      ar: "إنتاج أكثر من 85 منشوراً تعليمياً مركزاً على @eng_abderrahmane، وتأطير ورشة PowerPoint حضورية للطلبة في المدرج رقم 3 بكلية العلوم والتكنولوجيا بجامعة بسكرة (فيفري 2026).",
-      en: "Published 85+ actionable educational posts and reels on @eng_abderrahmane, and led an in-person student PowerPoint workshop at Lecture Hall 3, Faculty of Science & Technology (Feb 2026).",
-    },
-    highlights: {
-      ar: [
-        "نحو 25 ألف متابع من الطلبة والمهتمين بالتقنية عبر إنستغرام.",
-        "تغطية عملية لأدوات الذكاء الاصطناعي والحياة الجامعية عبر +85 منشوراً.",
-        "ورشة تدريبية حضورية في PowerPoint — المدرج 3، كلية العلوم والتكنولوجيا (فيفري 2026).",
-      ],
-      en: [
-        "~25K follower community across Algerian & Arabic-speaking university students.",
-        "85+ educational reels & carousels on campus productivity and practical AI tools.",
-        "Delivered campus PowerPoint workshop in Lecture Hall 3, Faculty of Science & Technology (Feb 2026).",
-      ],
-    },
-    image: "",
-    liveUrl: "https://instagram.com/eng_abderrahmane",
     repoUrl: "",
   },
 ];

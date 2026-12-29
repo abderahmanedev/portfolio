@@ -2,9 +2,9 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
 import { ProjectCover } from "@/components/ProjectCover";
-import { ProjectModal } from "@/components/ProjectModal";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { usePreferences } from "@/context/PreferencesContext";
@@ -13,7 +13,6 @@ import {
   projectCategories,
   projectsData,
   type ProjectCategory,
-  type ProjectItem,
 } from "@/data/projects";
 
 export function ProjectsArchive() {
@@ -21,9 +20,8 @@ export function ProjectsArchive() {
   const [activeFilter, setActiveFilter] = useState<"all" | ProjectCategory>(
     "all"
   );
-  const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  const { index, label, title, subtitle, modalLabels } =
+  const { index, label, title, subtitle, caseStudyLabels } =
     siteConfig.projectsSection;
   const DirectionalArrow = lang === "ar" ? ArrowUpLeft : ArrowUpRight;
 
@@ -32,8 +30,6 @@ export function ProjectsArchive() {
       all: projectsData.length,
       "web-python": 0,
       minecraft: 0,
-      automation: 0,
-      content: 0,
     };
     for (const item of projectsData) {
       map[item.category] += 1;
@@ -45,32 +41,6 @@ export function ProjectsArchive() {
     if (activeFilter === "all") return projectsData;
     return projectsData.filter((item) => item.category === activeFilter);
   }, [activeFilter]);
-
-  const selectedProject: ProjectItem | null = useMemo(() => {
-    if (!selectedId) return null;
-    return projectsData.find((p) => p.id === selectedId) ?? null;
-  }, [selectedId]);
-
-  const handleClose = useCallback(() => {
-    setSelectedId(null);
-  }, []);
-
-  const handleNavigate = useCallback(
-    (direction: "prev" | "next") => {
-      if (!selectedId || filteredProjects.length < 2) return;
-      const currentIndex = filteredProjects.findIndex(
-        (p) => p.id === selectedId
-      );
-      const baseIndex = currentIndex === -1 ? 0 : currentIndex;
-      const nextIndex =
-        direction === "next"
-          ? (baseIndex + 1) % filteredProjects.length
-          : (baseIndex - 1 + filteredProjects.length) %
-            filteredProjects.length;
-      setSelectedId(filteredProjects[nextIndex].id);
-    },
-    [selectedId, filteredProjects]
-  );
 
   const getCategoryLabel = useCallback(
     (category: ProjectCategory) => {
@@ -148,15 +118,14 @@ export function ProjectsArchive() {
                 }}
                 className="group bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] rounded-sm transition-colors flex flex-col"
               >
-                <button
-                  type="button"
-                  onClick={() => setSelectedId(project.id)}
-                  className="text-start flex flex-col flex-1 w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="text-start flex flex-col flex-1 w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                 >
                   <ProjectCover
                     project={project}
                     categoryLabel={categoryLabel}
-                    compact
+                    variant="card"
                   />
 
                   <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-5 w-full">
@@ -205,23 +174,16 @@ export function ProjectsArchive() {
                       </div>
 
                       <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)] group-hover:text-[var(--ink)] transition-colors">
-                        {pickText(modalLabels.inspect, lang)}
+                        {pickText(caseStudyLabels.openCaseStudy, lang)}
                       </span>
                     </div>
                   </div>
-                </button>
+                </Link>
               </motion.article>
             );
           })}
         </div>
       </div>
-
-      <ProjectModal
-        project={selectedProject}
-        onClose={handleClose}
-        onNavigate={handleNavigate}
-        hasMultiple={filteredProjects.length > 1}
-      />
     </section>
   );
 }

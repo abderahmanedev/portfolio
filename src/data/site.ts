@@ -24,8 +24,8 @@ export interface StackColumn {
   title: BilingualText;
   subtitle: BilingualText;
   items: {
-    name: string;
-    detail: BilingualText;
+    label: BilingualText;
+    isMono?: boolean;
   }[];
 }
 
@@ -73,7 +73,6 @@ export const siteConfig = {
 
   /**
    * Verified public social channels.
-   * Only verified profiles are listed here.
    */
   links: {
     instagram: {
@@ -91,18 +90,16 @@ export const siteConfig = {
   },
 
   /**
-   * Optional profile links — left empty by default.
-   * Populate any field below (e.g., "mailto:...", "https://github.com/...", "/cv.pdf")
-   * and its corresponding UI action will appear automatically without dead links.
+   * Optional profile links — hidden automatically in UI when empty.
    */
   optional: {
-    githubUrl: "https://github.com/abderahmanedev", // Optional: e.g. "https://github.com/username"
-    email: "eng.abderahmane.dev@gmail.com", // Optional: e.g. "contact@domain.com"
-    cvPath: "", // Optional: place file in public/ and set e.g. "/abderrahmane-cv.pdf"
+    githubUrl: "https://github.com/abderahmanedev",
+    email: "eng.abderahmane.dev@gmail.com",
+    cvPath: "",
   },
 
   nav: {
-    about: { ar: "المرتكزات", en: "About" },
+    about: { ar: "نبذة عني", en: "About" },
     projects: { ar: "المشاريع", en: "Projects" },
     stack: { ar: "المهارات", en: "Stack" },
     journey: { ar: "المسار", en: "Journey" },
@@ -126,12 +123,12 @@ export const siteConfig = {
       en: "ENG ABDERRAHMANE // BISKRA, ALGERIA",
     },
     headline: {
-      ar: "نُظم أتمتة صناعية، هندسة برمجيات، ومحتوى تقني يخدم الطلبة.",
-      en: "Industrial Automation, Software Engineering & Practical Tech Content.",
+      ar: "طالب آلية وإعلام آلي صناعي • مطوّر تطبيقات وأدوات تقنية",
+      en: "Automation & Industrial Computing Student • Software & Tech Builder",
     },
     valueProposition: {
-      ar: "طالب آلية وإعلام آلي صناعي — كلية العلوم والتكنولوجيا، جامعة محمد خيضر بسكرة. أصمم تطبيقات الويب التفاعلية، أدوات الأتمتة بلغة بايثون، وإضافات ومودات ماينكرافت بلغة Java، إلى جانب تقديم محتوى وورشات تقنية لجمهور يتجاوز 25 ألف متابع.",
-      en: "Automation & Industrial Computing student at the Faculty of Science & Technology, Mohamed Khider University of Biskra. I build full-stack web applications, Python automation tools, Java Minecraft plugins & mods, and educational tech content reaching ~25K followers.",
+      ar: "أبني تطبيقات سطح مكتب، مواقع ويب، وأدوات عملية تحل مشاكل حقيقية على الحاسوب. أحب تجربة كل ما هو جديد في البرمجة، تعديلات الألعاب، وتشخيص وإصلاح الهاردوير.",
+      en: "I build desktop apps, web tools, and practical utilities that solve real everyday problems. Curious about software, game modding, PC workflow tools, and hands-on hardware troubleshooting.",
     },
     primaryCta: {
       ar: "استكشف المشاريع",
@@ -150,8 +147,8 @@ export const siteConfig = {
       en: "TECHNICAL SPEC // 00",
     },
     specSheetBadge: {
-      ar: "ملف تعريفي موثّق",
-      en: "VERIFIED PROFILE",
+      ar: "ملف تعريفي",
+      en: "PROFILE SPEC",
     },
     specRows: [
       {
@@ -169,14 +166,14 @@ export const siteConfig = {
         },
       },
       {
-        key: { ar: "التركيز", en: "FOCUS" },
+        key: { ar: "المجالات", en: "FOCUS" },
         value: {
-          ar: "تطبيقات الويب، أتمتة بايثون، إضافات ومودات Java، أنظمة PLC",
-          en: "Full-Stack Web, Python Automation, Java (Paper/Fabric), PLC Control",
+          ar: "تطبيقات سطح المكتب والويب، تعديلات الألعاب، صيانة الهاردوير، وأنظمة PLC",
+          en: "Desktop & Web Apps, Game Modding, PC Hardware Diagnostics, PLC Control",
         },
       },
       {
-        key: { ar: "الوصول", en: "REACH" },
+        key: { ar: "المجتمع", en: "REACH" },
         value: {
           ar: "+25K متابع (@eng_abderrahmane) · +85 منشوراً تعليمياً",
           en: "~25K followers (@eng_abderrahmane) · 85+ educational posts",
@@ -195,22 +192,30 @@ export const siteConfig = {
 
   highlightsSection: {
     index: "01",
-    label: { ar: "المرتكزات الأساسية", en: "CORE PILLARS" },
+    label: { ar: "نبذة عني", en: "ABOUT" },
     title: {
-      ar: "تقاطع الهندسة الصناعية، تطوير البرمجيات، والتوجيه الجامعي.",
-      en: "Where Industrial Automation Meets Software Systems & Student Impact.",
+      ar: "أبني وأتعلّم ما تحتاجه المشكلة — من البرمجيات إلى الهاردوير.",
+      en: "Learning & Building What Fits the Problem — Software to Hardware.",
+    },
+    bioLabel: {
+      ar: "نبذة شخصية // PROFILE",
+      en: "ABOUT // PROFILE",
+    },
+    bio: {
+      ar: "أدرس الآلية والإعلام الآلي الصناعي في كلية العلوم والتكنولوجيا بجامعة محمد خيضر بسكرة، لكن اهتمامي بالتقنية لا يتوقف عند مجال واحد. أحب استكشاف وبناء أي فكرة جديدة أحتاجها أو تلفت انتباهي: من تطوير تطبيقات سطح مكتب لتسهيل العمل الإداري، إلى بناء مواقع ويب وأدوات للحاسوب، إلى تجربة تعديلات وبرمجيات للألعاب، وصولاً إلى فهم الحاسوب من الداخل وتشخيص وإصلاح أعطال الهاردوير. وبجانب البرمجة، أشارك تجاربي الجامعية والتقنية عبر محتوى تعليمي وورشات للطلبة.",
+      en: "I study Automation & Industrial Computing at the Faculty of Science & Technology, Mohamed Khider University of Biskra. Rather than boxing myself into one narrow niche, I enjoy learning whatever fits the problem—building desktop software for real workflows, web platforms, PC utilities, and game mods, alongside hands-on PC hardware repair and troubleshooting. Outside coding, I share practical university and tech content and lead student workshops.",
     },
     items: [
       {
         index: "01",
         code: "ACAD // BSK-07",
         title: {
-          ar: "المسار الأكاديمي",
+          ar: "التخصص الجامعي",
           en: "Academic Track",
         },
         description: {
-          ar: "طالب آلية وإعلام آلي صناعي — كلية العلوم والتكنولوجيا، جامعة محمد خيضر بسكرة. دراسة منظومات التحكم الصناعي، المبرمجات المنطقية، والنمذجة الرقمية.",
-          en: "Automation & Industrial Computing student at the Faculty of Science & Technology, University of Mohamed Khider Biskra — focused on control logic and industrial computing.",
+          ar: "طالب آلية وإعلام آلي صناعي في كلية العلوم والتكنولوجيا بجامعة محمد خيضر بسكرة، مع اهتمام بالتحكم الآلي والمنطق الصناعي.",
+          en: "Automation & Industrial Computing student at the Faculty of Science & Technology, Mohamed Khider University of Biskra.",
         },
         meta: {
           ar: "جامعة محمد خيضر بسكرة",
@@ -219,30 +224,30 @@ export const siteConfig = {
       },
       {
         index: "02",
-        code: "SYS // FULL-STACK",
+        code: "BUILD // GENERALIST",
         title: {
-          ar: "البرمجيات والأنظمة",
-          en: "Software & Systems",
+          ar: "تطبيقات، أدوات، وهاردوير",
+          en: "Software, Modding & Hardware",
         },
         description: {
-          ar: "تطوير منصات الويب التفاعلية، أدوات الأتمتة متعددة الخيوط بلغة بايثون، وإضافات ومودات ماينكرافت بلغة Java.",
-          en: "Engineering web applications, multi-threaded Python automation tools, and Java plugins & mods for Paper and Fabric.",
+          ar: "تطوير تطبيقات سطح مكتب (Python / PySide6)، مواقع ويب، إضافات ومودات Java للألعاب، وفهم الحاسوب من الداخل عبر تشخيص وإصلاح الأعطال.",
+          en: "Desktop software (Python / PySide6), web apps, Java game mods & plugins, and hands-on PC hardware diagnostics and repair.",
         },
         meta: {
-          ar: "ويب · بايثون · Java",
-          en: "Web · Python · Java",
+          ar: "سطح المكتب · ويب · هاردوير",
+          en: "Desktop · Web · Hardware",
         },
       },
       {
         index: "03",
         code: "COMM // ~25K",
         title: {
-          ar: "الجمهور والتأثير",
-          en: "Audience & Impact",
+          ar: "المحتوى والجمهور",
+          en: "Audience & Content",
         },
         description: {
-          ar: "مجتمع يضم نحو 25 ألف طالب جامعي على حساب @eng_abderrahmane عبر أكثر من 85 منشوراً تعليمياً حول الحياة الجامعية وأدوات الذكاء الاصطناعي العملية.",
-          en: "~25K university student followers on @eng_abderrahmane across 85+ educational posts on campus life & practical AI tools.",
+          ar: "نحو 25 ألف متابع من الطلبة والمهتمين بالتقنية على @eng_abderrahmane عبر أكثر من 85 منشوراً حول الدراسة الجامعية وأدوات الذكاء الاصطناعي العملية.",
+          en: "~25K student followers on @eng_abderrahmane across 85+ educational posts on university life and practical AI tools.",
         },
         meta: {
           ar: "@eng_abderrahmane · +85 منشوراً",
@@ -253,12 +258,12 @@ export const siteConfig = {
         index: "04",
         code: "LEAD // FEB-2026",
         title: {
-          ar: "الورشات والقيادة الطلابية",
-          en: "Workshop & Leadership",
+          ar: "الورشات الطلابية",
+          en: "Campus Workshops",
         },
         description: {
-          ar: "تقديم ورشة تدريبية حضورية للطلبة حول تصميم العروض التقديمية الاحترافية بـ PowerPoint داخل المدرج رقم 3 بكلية العلوم والتكنولوجيا — فيفري 2026.",
-          en: "Delivered an in-person student PowerPoint training workshop in Lecture Hall 3, Faculty of Science & Technology, University of Mohamed Khider Biskra — Feb 2026.",
+          ar: "تأطير وتقديم ورشة PowerPoint حضورية للطلبة في المدرج رقم 3 بكلية العلوم والتكنولوجيا بجامعة بسكرة في فيفري 2026.",
+          en: "Led an in-person student PowerPoint workshop in Lecture Hall 3, Faculty of Science & Technology, University of Biskra in Feb 2026.",
         },
         meta: {
           ar: "المدرج 3 · فيفري 2026",
@@ -272,192 +277,158 @@ export const siteConfig = {
     index: "02",
     label: { ar: "أرشيف المشاريع", en: "PROJECTS ARCHIVE" },
     title: {
-      ar: "نماذج مختارة من الأنظمة البرمجية، الإضافات، والنماذج الهندسية.",
-      en: "Selected Web Platforms, Minecraft Engineering, Automation & Content.",
+      ar: "تطبيقات، أدوات عملية، تجارب ألعاب، ومشاريع تقنية.",
+      en: "Software, Practical Tools, Game Modding & Technical Projects.",
     },
     subtitle: {
-      ar: "اضغط على أي بطاقة لاستعراض تفاصيل المشكلة، البنية التقنية، وأبرز النتائج.",
-      en: "Select any dossier card to inspect problem scope, architecture breakdown, and technical highlights.",
+      ar: "اضغط على أي مشروع لرؤية تفاصيله، صوره، وكيف تم بناؤه.",
+      en: "Open any project to see screenshots, context, and how it was built.",
     },
-    modalLabels: {
+    caseStudyLabels: {
+      backToProjects: { ar: "العودة إلى المشاريع", en: "Back to Projects" },
+      caseStudyTag: { ar: "تفاصيل المشروع", en: "PROJECT CASE STUDY" },
       challenge: { ar: "التحدي والمشكلة", en: "Problem & Scope" },
-      solution: { ar: "الحل والهندسة التقنية", en: "Architecture & Solution" },
-      highlights: { ar: "أبرز النقاط التقنية", en: "Key Highlights" },
-      stack: { ar: "المكونات والتقنيات", en: "Technical Stack" },
+      solution: { ar: "كيف تم بناؤه", en: "How It Was Built" },
+      overview: { ar: "نظرة تفصيلية على المشروع", en: "Project Overview" },
+      highlights: { ar: "أبرز النقاط", en: "Key Highlights" },
+      stack: { ar: "الأدوات والتقنيات", en: "Tech Stack" },
       role: { ar: "الدور", en: "Role" },
       year: { ar: "السنة", en: "Year" },
       category: { ar: "التصنيف", en: "Category" },
       liveLink: { ar: "معاينة حية", en: "Live Preview" },
       repoLink: { ar: "الشيفرة المصدرية", en: "Source Repository" },
-      close: { ar: "إغلاق", en: "Close" },
-      prev: { ar: "السابق", en: "Previous" },
-      next: { ar: "التالي", en: "Next" },
-      inspect: { ar: "استعراض التفاصيل", en: "Inspect dossier" },
-      screenshotPending: {
-        ar: "مخطط تقني قياسي",
-        en: "TECHNICAL SPEC PLATE",
+      prevProject: { ar: "المشروع السابق", en: "Previous Project" },
+      nextProject: { ar: "المشروع التالي", en: "Next Project" },
+      openCaseStudy: { ar: "عرض التفاصيل", en: "View project" },
+      mediaError: {
+        ar: "تعذّر تحميل ملف الوسائط من المسار المحدد.",
+        en: "Unable to load media asset from the configured path.",
+      },
+      invalidVideo: {
+        ar: "رابط الفيديو غير صالح أو غير مدعوم.",
+        en: "Unsupported or invalid video URL.",
       },
     },
   },
 
   stackSection: {
     index: "03",
-    label: { ar: "مصفوفة التقنيات", en: "TECHNICAL STACK MATRIX" },
+    label: { ar: "المهارات والأدوات", en: "TECHNICAL STACK" },
     title: {
-      ar: "الأدوات والبيئات التي أعمل بها يومياً.",
-      en: "Core Engineering & Production Stack.",
+      ar: "الأدوات والبيئات التي أعمل بها عملياً.",
+      en: "Tools & Systems I Work With.",
     },
     columns: [
       {
         code: "01",
-        title: { ar: "البرمجيات، الويب وسطح المكتب", en: "Software, Web & Desktop" },
+        title: {
+          ar: "تطبيقات سطح المكتب والويب",
+          en: "Desktop, Web & Utilities",
+        },
         subtitle: {
-          ar: "تطبيقات ويب وسطح مكتب، أتمتة، وقواعد بيانات",
-          en: "Web Apps, Desktop Systems & Automation",
+          ar: "برامج حاسوب، مواقع ويب، وقواعد بيانات",
+          en: "Desktop Apps, Web Tools & Utilities",
         },
         items: [
-          {
-            name: "Next.js / React / TypeScript",
-            detail: {
-              ar: "واجهات حديثة ثنائية اللغة وتطبيقات ويب سريعة النشر على Vercel",
-              en: "App Router bilingual interfaces & production Vercel web apps",
-            },
-          },
-          {
-            name: "Python / PySide6 (Qt) / QPainter",
-            detail: {
-              ar: "تطبيقات سطح مكتب مستقلة، رسم شعاعي للمستندات، وJinja2 وpython-docx/lxml",
-              en: "Desktop GUIs, millimeter vector rendering, Jinja2 & python-docx/lxml",
-            },
-          },
-          {
-            name: "SQLite / pytest / PyInstaller",
-            detail: {
-              ar: "مخططات بيانات مطبّعة، اختبارات آلية، وتحزيم تنفيذيات مستقلة (.exe)",
-              en: "Normalized schemas, multi-phase test suites & standalone .exe builds",
-            },
-          },
-          {
-            name: "Node.js / Tailwind CSS / LAN Sync",
-            detail: {
-              ar: "منصات مسابقات محلية وعبر الشبكة مع شاشات عرض مباشرة وأنظمة RTL/LTR",
-              en: "LAN/online backends, live TV screens & structured RTL/LTR styling",
-            },
-          },
+          { label: { ar: "Python", en: "Python" }, isMono: true },
+          { label: { ar: "PySide6 (Qt)", en: "PySide6 (Qt)" }, isMono: true },
+          { label: { ar: "SQLite", en: "SQLite" }, isMono: true },
+          { label: { ar: "Next.js / React", en: "Next.js / React" }, isMono: true },
+          { label: { ar: "TypeScript", en: "TypeScript" }, isMono: true },
+          { label: { ar: "HTML / CSS", en: "HTML / CSS" }, isMono: true },
+          { label: { ar: "PyInstaller", en: "PyInstaller" }, isMono: true },
+          { label: { ar: "Git & GitHub", en: "Git & GitHub" }, isMono: true },
         ],
       },
       {
         code: "02",
-        title: { ar: "جافا وماينكرافت", en: "Java & Minecraft" },
+        title: {
+          ar: "تعديلات الألعاب والإضافات",
+          en: "Game Modding & Plugins",
+        },
         subtitle: {
-          ar: "خوادم Paper ومودات Fabric",
-          en: "Paper Server Plugins & Fabric Mods",
+          ar: "خوادم Paper ومودات عميل Fabric",
+          en: "Paper Servers & Fabric Client Mods",
         },
         items: [
+          { label: { ar: "Java", en: "Java" }, isMono: true },
+          { label: { ar: "Paper API", en: "Paper API" }, isMono: true },
+          { label: { ar: "Fabric API", en: "Fabric API" }, isMono: true },
+          { label: { ar: "Gradle", en: "Gradle" }, isMono: true },
           {
-            name: "Java (Paper / Spigot API)",
-            detail: {
-              ar: "إضافات خفيفة ومنخفضة الاستهلاك للخوادم متعددة اللاعبين",
-              en: "Low-overhead multiplayer plugins (LiteNPC, BrandHUD)",
+            label: {
+              ar: "واجهات مخصصة ورسم داخل اللعبة (Custom UI / Rendering)",
+              en: "Custom UI / Rendering",
             },
-          },
-          {
-            name: "Anti-Cheat & Heuristics",
-            detail: {
-              ar: "محركات تحليل سلوكي تحفظ أداء الخادم واستقرار TPS",
-              en: "Server-friendly anti-xray heuristic engines (AutoXrayShield)",
-            },
-          },
-          {
-            name: "Fabric Modding Toolchain",
-            detail: {
-              ar: "مودات عميل متقدمة: خرائط، فهرسة تخزين، وبناء هولوغرافي",
-              en: "Client mods: Holobuild, ChestMemory, SafeZoneMap",
-            },
-          },
-          {
-            name: "Gradle / Packet & HUD Rendering",
-            detail: {
-              ar: "هندسة رسومات الواجهة داخل اللعبة وإدارة البيانات",
-              en: "Custom HUD overlays, spatial selection & world indexing",
-            },
+            isMono: true,
           },
         ],
       },
       {
         code: "03",
-        title: { ar: "الأتمتة والعتاد", en: "Automation & Hardware" },
+        title: {
+          ar: "الهاردوير والأنظمة والآلية",
+          en: "Hardware, Systems & Automation",
+        },
         subtitle: {
-          ar: "تحكم صناعي ومحاكاة إلكترونية",
-          en: "Industrial Control & Embedded Prototypes",
+          ar: "صيانة الحاسوب، الأنظمة، والتحكم الصناعي",
+          en: "PC Repair, OS Troubleshooting & Control",
         },
         items: [
           {
-            name: "PLC Logic & Control",
-            detail: {
-              ar: "برمجة أنظمة إشارات المرور المعتمدة على الحساسات والمؤقتات",
-              en: "Sensor-based PLC traffic light control & sequence logic",
+            label: {
+              ar: "تشخيص وإصلاح هاردوير الحاسوب (PC Hardware Diagnostics & Repair)",
+              en: "PC Hardware Diagnostics & Repair",
             },
           },
           {
-            name: "Arduino / Tinkercad Circuits",
-            detail: {
-              ar: "نمذجة الدوائر المدمجة واختبار الحساسات قبل التنفيذ الفعلي",
-              en: "Circuit simulation, pin mapping & embedded prototyping",
+            label: {
+              ar: "أنظمة Windows وحل الأعطال",
+              en: "Windows Systems & Troubleshooting",
             },
           },
           {
-            name: "System Architecture & CAD Concepts",
-            detail: {
-              ar: "تصميم مفاهيمي أولي لمنظومة طائرة مسيّرة أحادية",
-              en: "Single-drone concept design & electromechanical layout",
+            label: {
+              ar: "PLC / Ladder Logic",
+              en: "PLC / Ladder Logic",
             },
+            isMono: true,
           },
+          { label: { ar: "Arduino", en: "Arduino" }, isMono: true },
           {
-            name: "Industrial Computing Foundations",
-            detail: {
-              ar: "تحويل المنطق التحكمي إلى برمجيات موثوقة وقابلة للاختبار",
-              en: "Bridging industrial automation logic with software diagnostics",
+            label: {
+              ar: "الآلية والتحكم الصناعي (Industrial Automation)",
+              en: "Industrial Automation",
             },
           },
         ],
       },
       {
         code: "04",
-        title: { ar: "المحتوى والتصميم", en: "Content & Design" },
+        title: {
+          ar: "المحتوى التعليمي والورشات",
+          en: "Content & Teaching",
+        },
         subtitle: {
-          ar: "نشر المعرفة والورشات التفاعلية",
-          en: "Tech Education, Visuals & Workshops",
+          ar: "شرح التقنية والتأطير الطلابي",
+          en: "Tech Education & Campus Workshops",
         },
         items: [
           {
-            name: "Educational Reels & Carousels",
-            detail: {
-              ar: "أكثر من 85 منشوراً تعليمياً للطلبة حول الذكاء الاصطناعي والدراسة",
-              en: "85+ structured posts on campus life & practical AI tools",
+            label: {
+              ar: "صناعة الفيديو التعليمي",
+              en: "Educational Video",
             },
           },
           {
-            name: "Practical AI & Study Workflows",
-            detail: {
-              ar: "شروحات تطبيقية لأدوات الذكاء الاصطناعي وتنظيم الدراسة الجامعية",
-              en: "Actionable guides on practical AI tools and university study workflows",
+            label: {
+              ar: "تأطير الورشات الطلابية",
+              en: "Student Workshops",
             },
           },
-          {
-            name: "PowerPoint & Presentation Design",
-            detail: {
-              ar: "إعداد وتقديم ورشات تدريبية للطلبة داخل الجامعة",
-              en: "Campus workshop delivery & visual deck structuring",
-            },
-          },
-          {
-            name: "Editorial UI & Typography",
-            detail: {
-              ar: "تصميم واجهات نظيفة ثنائية اللغة متوافقة مع معايير الويب",
-              en: "Clean Swiss-editorial layouts with bilingual RTL/LTR clarity",
-            },
-          },
+          { label: { ar: "PowerPoint", en: "PowerPoint" }, isMono: true },
+          { label: { ar: "Canva", en: "Canva" }, isMono: true },
+          { label: { ar: "OBS Studio", en: "OBS Studio" }, isMono: true },
         ],
       },
     ] as StackColumn[],
@@ -467,8 +438,8 @@ export const siteConfig = {
     index: "04",
     label: { ar: "المسار والمحطات", en: "JOURNEY & MILESTONES" },
     title: {
-      ar: "خط زمني موجز للتجربة الأكاديمية والهندسية.",
-      en: "Key Academic, Engineering & Creator Milestones.",
+      ar: "خط زمني مختصر للتجربة الأكاديمية والعملية.",
+      en: "Key Academic, Technical & Content Milestones.",
     },
     milestones: [
       {
@@ -480,34 +451,34 @@ export const siteConfig = {
           en: "Automation & Industrial Computing Track",
         },
         description: {
-          ar: "بداية التكوين الجامعي في كلية العلوم والتكنولوجيا بجامعة محمد خيضر بسكرة، مع تركيز تطبيقي على التحكم المنطقي المبرمج (PLC) والأنظمة المدمجة والبرمجة الصناعية.",
-          en: "Pursuing Automation & Industrial Computing at the Faculty of Science & Technology, Mohamed Khider University of Biskra — connecting PLC control with embedded prototyping.",
+          ar: "بداية الدراسة في كلية العلوم والتكنولوجيا بجامعة محمد خيضر بسكرة، مع اهتمام عملي بالتحكم الآلي (PLC)، الدوائر الإلكترونية، والبرمجة.",
+          en: "Started studying Automation & Industrial Computing at Mohamed Khider University of Biskra, combining PLC logic and electronics with hands-on software.",
         },
       },
       {
         index: "02",
-        period: { ar: "الأتمتة والأنظمة", en: "SYSTEMS" },
-        tag: { ar: "JAVA · PYTHON · PLC", en: "JAVA · PYTHON · PLC" },
+        period: { ar: "البرمجة والهاردوير", en: "BUILDING" },
+        tag: { ar: "PYTHON · JAVA · HARDWARE", en: "PYTHON · JAVA · HARDWARE" },
         title: {
-          ar: "بناء منظومة إضافات ومودات ماينكرافت وأدوات بايثون",
-          en: "Java Minecraft Suite & Python Automation Tools",
+          ar: "تجربة الأدوات البرمجية، تعديلات الألعاب، وصيانة الحاسوب",
+          en: "Python Tools, Game Modding & PC Hardware Troubleshooting",
         },
         description: {
-          ar: "تطوير سلسلة إضافات Paper (LiteNPC، AutoXrayShield، BrandHUD) ومودات Fabric (Holobuild، ChestMemory، SafeZoneMap)، بالتوازي مع أدوات أتمتة بلغة بايثون مدعومة بـ SQLite.",
-          en: "Engineered Paper plugins (LiteNPC, AutoXrayShield, BrandHUD), Fabric mods (Holobuild, ChestMemory, SafeZoneMap), and multi-threaded Python utilities backed by SQLite.",
+          ar: "تطوير أدوات سطح مكتب بلغة بايثون وSQLite، وبناء إضافات Paper ومودات Fabric للألعاب بلغة Java، إلى جانب فك وتشخيص وإصلاح أعطال الهاردوير وأنظمة Windows.",
+          en: "Built Python and SQLite utilities, Java plugins and Fabric mods, and worked hands-on with PC hardware diagnostics, repair, and Windows troubleshooting.",
         },
       },
       {
         index: "03",
-        period: { ar: "المجتمع والمحتوى", en: "COMMUNITY" },
+        period: { ar: "المحتوى والطلبة", en: "COMMUNITY" },
         tag: { ar: "~25K متابع · +85 منشوراً", en: "~25K FOLLOWERS · 85+ POSTS" },
         title: {
-          ar: "نمو منصة @eng_abderrahmane وخدمة المجتمع الطلابي",
-          en: "Growing the @eng_abderrahmane Student Community",
+          ar: "نمو صفحة @eng_abderrahmane للطلبة الجامعيين",
+          en: "Growing @eng_abderrahmane for University Students",
         },
         description: {
-          ar: "مشاركة أكثر من 85 محتوى تعليمياً عملياً للطلبة الجامعيين حول الحياة الأكاديمية وأدوات الذكاء الاصطناعي عبر إنستغرام وصولاً إلى نحو 25 ألف متابع.",
-          en: "Grew an audience of ~25K university students on Instagram through 85+ educational posts on campus workflows and practical AI tools.",
+          ar: "مشاركة أكثر من 85 منشوراً تعليمياً عملياً للطلبة حول الدراسة الجامعية وأدوات الذكاء الاصطناعي عبر إنستغرام وصولاً إلى نحو 25 ألف متابع.",
+          en: "Shared 85+ practical posts on university workflows and useful AI tools on Instagram, growing an audience of ~25K followers.",
         },
       },
       {
@@ -519,21 +490,21 @@ export const siteConfig = {
           en: "Campus PowerPoint Training Workshop",
         },
         description: {
-          ar: "تأطير وتقديم ورشة تطبيقية للطلبة في المدرج رقم 3 بكلية العلوم والتكنولوجيا بجامعة محمد خيضر بسكرة حول بناء العروض التقنية والأكاديمية الواضحة.",
-          en: "Delivered a practical PowerPoint workshop for students at Lecture Hall 3, Faculty of Science & Technology — focusing on clarity, slide hierarchy, and technical storytelling.",
+          ar: "تقديم ورشة حضورية للطلبة في المدرج رقم 3 بكلية العلوم والتكنولوجيا بجامعة بسكرة حول بناء العروض التقديمية بوضوح وتنظيم.",
+          en: "Delivered an in-person PowerPoint workshop for students at Lecture Hall 3, Faculty of Science & Technology, focusing on clear slide structure.",
         },
       },
       {
         index: "05",
         period: { ar: "2026", en: "2026" },
-        tag: { ar: "FULL-STACK · VERCEL", en: "FULL-STACK · VERCEL" },
+        tag: { ar: "WEB · LAN + ONLINE", en: "WEB · LAN + ONLINE" },
         title: {
           ar: "إطلاق منصة المسابقات PY-CHALLENGE 2026",
-          en: "Shipping PY-CHALLENGE 2026 Platform",
+          en: "Building PY-CHALLENGE 2026 Platform",
         },
         description: {
-          ar: "تطوير وإطلاق تطبيق ويب متكامل لإدارة المسابقات البرمجية بوضعَي الشبكة المحلية (LAN) والإنترنت، مع شاشة عرض مباشرة للقاعات (tv.html) ونشر على Vercel.",
-          en: "Built and deployed a full-stack coding competition platform featuring dual LAN & online modes, a dedicated live scoreboard TV display (tv.html), and Vercel deployment.",
+          ar: "تطوير تطبيق ويب لإدارة مسابقات البرمجة بوضعَي الشبكة المحلية (LAN) والإنترنت، مع شاشة عرض مباشرة للقاعات (tv.html) ونشر على Vercel.",
+          en: "Built a coding competition web app with both LAN and online modes, a live projector view (tv.html), and Vercel deployment.",
         },
       },
       {
@@ -541,12 +512,12 @@ export const siteConfig = {
         period: { ar: "2026", en: "2026" },
         tag: { ar: "PYTHON · PYSIDE6 · SQLITE", en: "PYTHON · PYSIDE6 · SQLITE" },
         title: {
-          ar: "تطوير نظام SEES Modern للمداولات والوثائق الجامعية",
-          en: "Engineering SEES Modern (LMD Deliberation & Document Suite)",
+          ar: "تطوير برنامج SEES Modern لإدارة المداولات والوثائق الجامعية",
+          en: "Building SEES Modern (LMD Deliberation & Document App)",
         },
         description: {
-          ar: "تحديث نظام SEES V3 القديم إلى تطبيق سطح مكتب مستقل (SEES_Modern.exe) بـ Python وPySide6 وSQLite مع ترحيل قواعد .mdb، محرك مداولات LMD مختبر عبر pytest، ورسم QPainter وJinja2 وتصدير PROGRES بصيغتي Word وPDF عبر python-docx وlxml وPyInstaller.",
-          en: "Modernized legacy SEES V3 (.mdb) into a standalone executable (SEES_Modern.exe) using Python, PySide6, SQLite, pytest-verified LMD deliberation, millimeter-exact QPainter rendering, Jinja2 templates, and PROGRES Word/PDF exports via python-docx, lxml, and PyInstaller.",
+          ar: "بناء تطبيق سطح مكتب مستقل (SEES_Modern.exe) بـ Python وPySide6 وSQLite لتعويض نظام SEES V3 القديم على Windows 10 و11، مع محرك مداولات LMD مختبر بـ pytest وإخراج كشوف النقاط الرسمية ونموذج PROGRES بصيغتي Word وPDF.",
+          en: "Replaced legacy SEES V3 (.mdb) with a standalone desktop app (SEES_Modern.exe) in Python, PySide6, and SQLite—featuring pytest-verified LMD deliberation, QPainter transcripts, and PROGRES Word/PDF exports.",
         },
       },
     ] as JourneyMilestone[],
@@ -556,12 +527,12 @@ export const siteConfig = {
     index: "05",
     label: { ar: "التواصل المباشر", en: "DIRECT CONTACT" },
     title: {
-      ar: "لنبنِ شيئاً عملياً وقابلاً للتشغيل.",
-      en: "Start a Project or Technical Collaboration.",
+      ar: "لنتواصل أو نبني مشروعاً عملياً معاً.",
+      en: "Get in Touch or Build Something Practical.",
     },
     subtitle: {
-      ar: "متاح للتعاون في تطوير تطبيقات الويب، أدوات الأتمتة بلغة بايثون، إضافات ماينكرافت، أو الورشات الطلابية والتقنية.",
-      en: "Open for web applications, Python automation tools, Minecraft Java plugins/mods, and educational collaborations.",
+      ar: "متاح للتعاون في تطوير تطبيقات سطح المكتب والويب، الأدوات البرمجية، تعديلات الألعاب، استشارات الهاردوير، أو الورشات الطلابية.",
+      en: "Open for desktop & web software, practical PC utilities, game mods, hardware troubleshooting, or student workshops.",
     },
     verifiedTitle: {
       ar: "القنوات الرسمية الموثقة",
@@ -574,22 +545,22 @@ export const siteConfig = {
     emailLabel: { ar: "البريد الإلكتروني", en: "Email" },
     githubLabel: { ar: "جيت هاب", en: "GitHub" },
     githubSummary: {
-      ar: "مستودعات الشيفرة المصدرية، المشاريع البرمجية، وإضافات وأدوات التطوير.",
-      en: "Open-source repositories, software systems, Minecraft dev tools, and experiments.",
+      ar: "مستودعات الشيفرة المصدرية، تطبيقات بايثون والويب، الأدوات، ومشاريع تعديل الألعاب.",
+      en: "Source repositories, desktop & web tools, utilities, and game modding code.",
     },
     briefBuilder: {
-      header: { ar: "مولّد ملخص المشروع السريع", en: "QUICK PROJECT BRIEF" },
+      header: { ar: "مولّد ملخص الرسالة السريع", en: "QUICK PROJECT BRIEF" },
       helperText: {
-        ar: "اختر نوع الطلب وأضف ملاحظتك لنسخ رسالة منظمة جاهزة للإرسال مباشرة عبر إنستغرام أو البريد الإلكتروني.",
-        en: "Select a track and add a brief note to copy a clean, ready-to-send message for Instagram DM or email.",
+        ar: "اختر نوع الطلب وأضف ملاحظتك لنسخ رسالة جاهزة للإرسال مباشرة عبر إنستغرام أو البريد الإلكتروني.",
+        en: "Select a topic and add a short note to copy a ready-to-send message for Instagram DM or email.",
       },
-      typeLabel: { ar: "نوع المشروع", en: "Project Type" },
+      typeLabel: { ar: "نوع الطلب", en: "Topic" },
       nameLabel: { ar: "الاسم أو الجهة (اختياري)", en: "Name or Organization (Optional)" },
       namePlaceholder: { ar: "مثال: محمد / نادي علمي", en: "e.g., Karim / Student Club" },
       noteLabel: { ar: "تفاصيل مختصرة", en: "Short Note" },
       notePlaceholder: {
-        ar: "اذكر الفكرة أو الهدف والمدة المتوقعة...",
-        en: "Describe the goal, core features, or timeline...",
+        ar: "اشرح باختصار ما تحتاجه أو الفكرة...",
+        en: "Briefly describe what you need or want to collaborate on...",
       },
       previewLabel: { ar: "الرسالة الجاهزة", en: "READY-TO-SEND PREVIEW" },
       copyButton: { ar: "نسخ الرسالة", en: "Copy Brief" },
@@ -598,20 +569,20 @@ export const siteConfig = {
       sendViaEmail: { ar: "إرسال عبر البريد", en: "Send via Email" },
       types: [
         {
-          id: "web",
-          label: { ar: "تطبيق ويب", en: "Web App" },
+          id: "software",
+          label: { ar: "تطبيق سطح مكتب أو ويب", en: "Desktop / Web App" },
         },
         {
           id: "automation",
-          label: { ar: "أداة أتمتة بايثون", en: "Python Automation" },
+          label: { ar: "أداة برمجية أو أتمتة", en: "Python Tool / Automation" },
         },
         {
-          id: "minecraft",
-          label: { ar: "إضافة / مود ماينكرافت", en: "Minecraft Plugin / Mod" },
+          id: "modding",
+          label: { ar: "تعديل ألعاب / إضافة", en: "Game Mod / Plugin" },
         },
         {
           id: "collab",
-          label: { ar: "تعاون تقني أو ورشة", en: "Collaboration / Workshop" },
+          label: { ar: "هاردوير، تعاون، أو ورشة", en: "Hardware / Collab / Workshop" },
         },
       ] as BriefOption[],
     },

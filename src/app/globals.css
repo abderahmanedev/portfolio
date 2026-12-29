@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 :root {
   --bg: #F4F3EE;
@@ -15,6 +15,7 @@
   --grid-line: rgba(20, 20, 19, 0.045);
 }
 
+:root.dark,
 [data-theme="dark"] {
   --bg: #0E0E0D;
   --surface: #171715;
@@ -84,16 +85,18 @@ html.theme-transition footer {
   transition: background-color 200ms ease-out, border-color 200ms ease-out, color 200ms ease-out;
 }
 
-/* Theme toggle icon visibility driven directly by [data-theme] to prevent hydration flash */
+/* Theme toggle icon visibility driven directly by .dark / [data-theme] to prevent hydration flash */
 .theme-icon-light {
   display: block;
 }
 .theme-icon-dark {
   display: none;
 }
+:root.dark .theme-icon-light,
 [data-theme="dark"] .theme-icon-light {
   display: none;
 }
+:root.dark .theme-icon-dark,
 [data-theme="dark"] .theme-icon-dark {
   display: block;
 }

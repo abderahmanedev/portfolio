@@ -44,27 +44,27 @@ function subscribe(listener: () => void) {
 function getLangSnapshot(): Language {
   try {
     const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
-    return stored === "en" ? "en" : "ar";
+    return stored === "ar" ? "ar" : "en";
   } catch {
-    return "ar";
+    return "en";
   }
 }
 
 function getLangServerSnapshot(): Language {
-  return "ar";
+  return "en";
 }
 
 function getThemeSnapshot(): Theme {
   try {
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return stored === "dark" ? "dark" : "light";
+    return stored === "light" ? "light" : "dark";
   } catch {
-    return "light";
+    return "dark";
   }
 }
 
 function getThemeServerSnapshot(): Theme {
-  return "light";
+  return "dark";
 }
 
 interface PreferencesContextValue {
@@ -97,6 +97,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     root.lang = lang;
     root.dir = dir;
+    root.classList.toggle("dark", theme === "dark");
     root.setAttribute("data-theme", theme);
     root.style.colorScheme = theme;
   }, [lang, dir, theme]);
@@ -115,7 +116,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
 
   const toggleLang = useCallback(() => {
     const current = getLangSnapshot();
-    setLang(current === "ar" ? "en" : "ar");
+    setLang(current === "en" ? "ar" : "en");
   }, [setLang]);
 
   const setTheme = useCallback((next: Theme) => {
@@ -126,6 +127,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     } catch {
       // Ignore storage failures in restricted contexts
     }
+    root.classList.toggle("dark", next === "dark");
     root.setAttribute("data-theme", next);
     root.style.colorScheme = next;
     notifyListeners();
@@ -136,7 +138,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
 
   const toggleTheme = useCallback(() => {
     const current = getThemeSnapshot();
-    setTheme(current === "light" ? "dark" : "light");
+    setTheme(current === "dark" ? "light" : "dark");
   }, [setTheme]);
 
   return (

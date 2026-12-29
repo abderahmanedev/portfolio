@@ -33,10 +33,9 @@ export function StackMatrix() {
                   <span className="font-mono text-xs text-[var(--accent)] font-medium tabular-nums">
                     {column.code}
                   </span>
-                  <span
-                    className="w-1.5 h-1.5 bg-[var(--border)]"
-                    aria-hidden="true"
-                  />
+                  <span className="font-mono text-[11px] text-[var(--muted)] tabular-nums">
+                    {String(column.items.length).padStart(2, "0")}
+                  </span>
                 </div>
                 <h3 className="font-heading text-lg font-semibold text-[var(--ink)]">
                   {pickText(column.title, lang)}
@@ -47,16 +46,28 @@ export function StackMatrix() {
               </div>
 
               <ul className="divide-y divide-[var(--border)] flex-1">
-                {column.items.map((item) => (
-                  <li key={item.name} className="p-4 sm:p-5">
-                    <div className="font-mono text-xs font-medium text-[var(--ink)] mb-1">
-                      {item.name}
-                    </div>
-                    <p className="text-xs sm:text-[13px] text-[var(--muted)] leading-relaxed">
-                      {pickText(item.detail, lang)}
-                    </p>
-                  </li>
-                ))}
+                {column.items.map((item) => {
+                  const text = pickText(item.label, lang);
+                  return (
+                    <li
+                      key={item.label.en}
+                      className="px-5 py-3.5 flex items-center gap-2.5"
+                    >
+                      <span
+                        className="w-1.5 h-1.5 bg-[var(--accent)] shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span
+                        dir={item.isMono && lang === "ar" ? "ltr" : undefined}
+                        className={`text-[13px] leading-snug text-[var(--ink)] ${
+                          item.isMono ? "font-mono" : "font-medium"
+                        }`}
+                      >
+                        {text}
+                      </span>
+                    </li>
+                  );
+                })}
               </ul>
             </Reveal>
           ))}

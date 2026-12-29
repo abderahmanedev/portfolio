@@ -45,7 +45,7 @@ export function HeroSection() {
               {pickText(siteConfig.hero.kicker, lang)}
             </p>
 
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[3.15rem] font-bold text-[var(--ink)] leading-[1.16] mb-6">
+            <h1 className="font-heading text-2xl sm:text-4xl lg:text-[2.65rem] font-bold text-[var(--ink)] leading-[1.2] mb-6">
               {pickText(siteConfig.hero.headline, lang)}
             </h1>
 

@@ -7,7 +7,8 @@ import { pickText, siteConfig } from "@/data/site";
 
 export function HighlightsGrid() {
   const { lang } = usePreferences();
-  const { index, label, title, items } = siteConfig.highlightsSection;
+  const { index, label, title, bioLabel, bio, items } =
+    siteConfig.highlightsSection;
 
   return (
     <section
@@ -20,6 +21,17 @@ export function HighlightsGrid() {
           label={pickText(label, lang)}
           title={pickText(title, lang)}
         />
+
+        {/* Grounded About Bio Panel */}
+        <Reveal className="mb-6 bg-[var(--surface)] border border-[var(--border)] rounded-sm p-6 sm:p-8">
+          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--accent)] mb-3">
+            <span className="w-2 h-2 bg-[var(--accent)] shrink-0" aria-hidden="true" />
+            <span>{pickText(bioLabel, lang)}</span>
+          </div>
+          <p className="text-base sm:text-lg text-[var(--ink)] leading-[1.85] max-w-4xl">
+            {pickText(bio, lang)}
+          </p>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-s border-[var(--border)]">
           {items.map((item, idx) => (
