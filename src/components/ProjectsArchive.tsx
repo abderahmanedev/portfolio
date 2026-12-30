@@ -2,9 +2,9 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
-import { ProjectCover } from "@/components/ProjectCover";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { usePreferences } from "@/context/PreferencesContext";
@@ -122,29 +122,29 @@ export function ProjectsArchive() {
                   href={`/projects/${project.slug}`}
                   className="text-start flex flex-col flex-1 w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                 >
-                  <ProjectCover
-                    project={project}
-                    categoryLabel={categoryLabel}
-                    variant="card"
-                  />
+                  <div
+                    className="relative w-full shrink-0 overflow-hidden bg-[var(--surface-recess)] border-b border-[var(--border)]"
+                    style={{ aspectRatio: "1039 / 359" }}
+                  >
+                    <Image
+                      src={project.image}
+                      alt={
+                        project.imageAlt
+                          ? pickText(project.imageAlt, lang)
+                          : pickText(project.title, lang)
+                      }
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover object-center"
+                    />
+                  </div>
 
                   <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-5 w-full">
                     <div>
                       <div className="flex items-center justify-between gap-3 mb-2.5">
-                        <div className="flex items-center gap-2 font-mono text-xs">
-                          <span className="text-[var(--accent)] font-medium tabular-nums">
-                            {project.index}
-                          </span>
-                          <span
-                            aria-hidden="true"
-                            className="text-[var(--border)]"
-                          >
-                            /
-                          </span>
-                          <span className="text-[var(--muted)] uppercase">
-                            {categoryLabel}
-                          </span>
-                        </div>
+                        <span className="font-mono text-xs text-[var(--muted)] uppercase tracking-wider">
+                          {categoryLabel}
+                        </span>
 
                         <DirectionalArrow
                           className="w-4 h-4 text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors shrink-0"
