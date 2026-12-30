@@ -202,7 +202,7 @@ export const projectsData: ProjectItem[] = [
         "Simple YAML configuration for quick server setup.",
       ],
     },
-    image: "/projects/litenpc-hero.jpg",
+    image: "/projects/litenpc-card.jpg",
     detailImage: "/projects/litenpc-hero.jpg", // 16:9 detail hero (set null to hide, or omit to use image)
     githubUrl: "https://github.com/abderahmanedev/litenpc-plugin",
     liveUrl: "",
