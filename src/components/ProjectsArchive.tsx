@@ -87,7 +87,7 @@ export function ProjectsArchive() {
                 >
                   <span>{pickText(cat.label, lang)}</span>
                   <span
-                    className={`font-mono text-[11px] tabular-nums px-1.5 py-0.5 rounded-[2px] ${
+                    className={`text-xs font-medium tabular-nums px-1.5 py-0.5 rounded-[2px] ${
                       isActive
                         ? "bg-white/20 text-white"
                         : "bg-[var(--surface-recess)] text-[var(--muted)]"
@@ -142,7 +142,7 @@ export function ProjectsArchive() {
                   <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-5 w-full">
                     <div>
                       <div className="flex items-center justify-between gap-3 mb-2.5">
-                        <span className="font-mono text-xs text-[var(--muted)] uppercase tracking-wider">
+                        <span className="text-xs font-medium text-[var(--muted)]">
                           {categoryLabel}
                         </span>
 
@@ -166,14 +166,14 @@ export function ProjectsArchive() {
                         {project.stack.slice(0, 4).map((tech) => (
                           <span
                             key={tech}
-                            className="font-mono text-[11px] px-2 py-0.5 border border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] rounded-[2px]"
+                            className="text-xs font-medium px-2 py-0.5 border border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] rounded-[2px]"
                           >
                             {tech}
                           </span>
                         ))}
                       </div>
 
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)] group-hover:text-[var(--ink)] transition-colors">
+                      <span className="text-xs font-medium text-[var(--muted)] group-hover:text-[var(--ink)] transition-colors">
                         {pickText(caseStudyLabels.openCaseStudy, lang)}
                       </span>
                     </div>

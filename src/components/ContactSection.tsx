@@ -92,9 +92,10 @@ export function ContactSection() {
     const cleanNote = note.trim();
 
     if (lang === "ar") {
+      const displayName = pickText(siteConfig.identity.name, "ar");
       const greeting = cleanName
-        ? `السلام عليكم المهندس عبد الرحمان، معك ${cleanName}.`
-        : "السلام عليكم المهندس عبد الرحمان،";
+        ? `السلام عليكم ${displayName}، معك ${cleanName}.`
+        : `السلام عليكم ${displayName}،`;
       const topic = `نوع الطلب: ${typeLabel}`;
       const details = cleanNote
         ? `التفاصيل: ${cleanNote}`
@@ -102,9 +103,10 @@ export function ContactSection() {
       return `${greeting}\n${topic}\n${details}`;
     }
 
+    const displayName = pickText(siteConfig.identity.name, "en");
     const greeting = cleanName
-      ? `Hello Eng Abderrahmane, this is ${cleanName}.`
-      : "Hello Eng Abderrahmane,";
+      ? `Hello ${displayName}, this is ${cleanName}.`
+      : `Hello ${displayName},`;
     const topic = `Project Type: ${typeLabel}`;
     const details = cleanNote
       ? `Details: ${cleanNote}`
@@ -154,7 +156,7 @@ export function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Verified Direct Contact Cards */}
           <Reveal className="lg:col-span-6 space-y-4">
-            <div className="font-mono text-xs uppercase tracking-wider text-[var(--muted)]">
+            <div className="text-xs font-semibold text-[var(--muted)]">
               {pickText(verifiedTitle, lang)}
             </div>
 
@@ -179,7 +181,7 @@ export function ContactSection() {
                         <div className="text-sm font-semibold text-[var(--ink)]">
                           {pickText(siteConfig.links.instagram.label, lang)}
                         </div>
-                        <div className="font-mono text-xs text-[var(--accent)] truncate">
+                        <div className="text-xs font-medium text-[var(--accent)] truncate">
                           {siteConfig.links.instagram.handle}
                         </div>
                       </div>
@@ -195,7 +197,7 @@ export function ContactSection() {
                   </p>
                 </div>
 
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink)]">
+                <span className="text-xs font-medium text-[var(--ink)]">
                   {pickText(openChannel, lang)}
                 </span>
               </a>
@@ -217,7 +219,7 @@ export function ContactSection() {
                           <div className="text-sm font-semibold text-[var(--ink)]">
                             {pickText(githubLabel, lang)}
                           </div>
-                          <div className="font-mono text-xs text-[var(--accent)] truncate">
+                          <div className="text-xs font-medium text-[var(--accent)] truncate">
                             {githubDisplayHandle}
                           </div>
                         </div>
@@ -233,7 +235,7 @@ export function ContactSection() {
                     </p>
                   </div>
 
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink)]">
+                  <span className="text-xs font-medium text-[var(--ink)]">
                     {pickText(openChannel, lang)}
                   </span>
                 </a>
@@ -250,10 +252,10 @@ export function ContactSection() {
                     <Mail className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-mono text-[var(--muted)]">
+                    <div className="text-xs font-medium text-[var(--muted)]">
                       {pickText(emailLabel, lang)}
                     </div>
-                    <div className="font-mono text-xs sm:text-sm text-[var(--ink)] truncate">
+                    <div className="text-xs sm:text-sm font-medium text-[var(--ink)] truncate">
                       {cleanEmail}
                     </div>
                   </div>
@@ -277,11 +279,11 @@ export function ContactSection() {
                   className="w-2 h-2 bg-[var(--accent)]"
                   aria-hidden="true"
                 />
-                <span className="font-mono text-xs font-medium uppercase tracking-wider text-[var(--ink)]">
+                <span className="text-xs font-semibold text-[var(--ink)]">
                   {pickText(briefBuilder.header, lang)}
                 </span>
               </div>
-              <span className="font-mono text-[11px] text-[var(--muted)]">
+              <span className="text-xs font-medium text-[var(--muted)]">
                 DM READY
               </span>
             </div>
@@ -293,7 +295,7 @@ export function ContactSection() {
 
               {/* Project Type Selector */}
               <div>
-                <div className="font-mono text-xs uppercase text-[var(--muted)] mb-2.5">
+                <div className="text-xs font-medium text-[var(--muted)] mb-2.5">
                   {pickText(briefBuilder.typeLabel, lang)}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -322,7 +324,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="brief-sender-name"
-                    className="block font-mono text-xs uppercase text-[var(--muted)] mb-1.5"
+                    className="block text-xs font-medium text-[var(--muted)] mb-1.5"
                   >
                     {pickText(briefBuilder.nameLabel, lang)}
                   </label>
@@ -339,7 +341,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="brief-note"
-                    className="block font-mono text-xs uppercase text-[var(--muted)] mb-1.5"
+                    className="block text-xs font-medium text-[var(--muted)] mb-1.5"
                   >
                     {pickText(briefBuilder.noteLabel, lang)}
                   </label>
@@ -356,7 +358,7 @@ export function ContactSection() {
 
               {/* Live Formatted Message Preview */}
               <div className="border border-[var(--border)] bg-[var(--bg)] rounded-sm p-4">
-                <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)] mb-2">
+                <div className="text-xs font-medium text-[var(--muted)] mb-2">
                   {pickText(briefBuilder.previewLabel, lang)}
                 </div>
                 <pre className="whitespace-pre-wrap font-sans text-sm text-[var(--ink)] leading-relaxed">

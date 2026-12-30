@@ -59,7 +59,7 @@ function CaseStudyImage({
       <div className="border border-[var(--border)] bg-[var(--surface)] rounded-sm overflow-hidden">
         {failed ? (
           <div className="aspect-video w-full swiss-grid-bg flex items-center justify-center p-6 text-center">
-            <p className="font-mono text-xs text-[var(--muted)]">{errorText}</p>
+            <p className="text-xs font-medium text-[var(--muted)]">{errorText}</p>
           </div>
         ) : (
           <Image
@@ -74,7 +74,7 @@ function CaseStudyImage({
       </div>
 
       {caption ? (
-        <figcaption className="font-mono text-xs text-[var(--muted)] leading-relaxed">
+        <figcaption className="text-xs text-[var(--muted)] leading-relaxed">
           {caption}
         </figcaption>
       ) : null}
@@ -99,7 +99,7 @@ export function CaseStudyBlocks({
           return (
             <section key={`text-${idx}`} className="space-y-3">
               {block.heading ? (
-                <h2 className="font-mono text-xs sm:text-sm font-medium uppercase tracking-wider text-[var(--accent)]">
+                <h2 className="font-heading text-base sm:text-lg font-semibold text-[var(--accent)]">
                   {pickText(block.heading, lang)}
                 </h2>
               ) : null}
@@ -152,7 +152,7 @@ export function CaseStudyBlocks({
                   />
                 ) : (
                   <div className="w-full h-full swiss-grid-bg flex items-center justify-center p-6 text-center">
-                    <p className="font-mono text-xs text-[var(--muted)]">
+                    <p className="text-xs font-medium text-[var(--muted)]">
                       {pickText(labels.invalidVideo, lang)}
                     </p>
                   </div>
@@ -160,7 +160,7 @@ export function CaseStudyBlocks({
               </div>
 
               {caption ? (
-                <figcaption className="font-mono text-xs text-[var(--muted)] leading-relaxed">
+                <figcaption className="text-xs text-[var(--muted)] leading-relaxed">
                   {caption}
                 </figcaption>
               ) : null}

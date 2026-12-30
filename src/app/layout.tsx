@@ -1,31 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import {
-  IBM_Plex_Sans_Arabic,
-  JetBrains_Mono,
-  Space_Grotesk,
-} from "next/font/google";
+import { Inter, Noto_Sans_Arabic } from "next/font/google";
 import { MotionProvider } from "@/components/MotionProvider";
 import { PreferencesProvider } from "@/context/PreferencesContext";
 import "./globals.css";
 
-const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic", "latin"],
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+  adjustFontFallback: false,
+});
+
+const notoArabic = Noto_Sans_Arabic({
+  subsets: ["arabic"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-ibm-arabic",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-arabic",
   display: "swap",
 });
 
@@ -46,16 +35,18 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Eng Abderrahmane | المهندس عبد الرحمان — Portfolio",
-    template: "%s | Eng Abderrahmane",
+    default: "Abderrahmane Djouama | جوامع عبد الرحمان",
+    template: "%s | Abderrahmane Djouama",
   },
   description:
-    "طالب آلية وإعلام آلي صناعي بجامعة محمد خيضر بسكرة؛ أبني تطبيقات سطح المكتب والويب، تعديلات الألعاب، وأعمل على تشخيص وإصلاح الهاردوير والمحتوى التقني. Automation & Industrial Computing student at Mohamed Khider University of Biskra building desktop apps, web tools, game mods, and PC hardware solutions.",
+    "السيرة الرقمية وأعمال جوامع عبد الرحمان، حاصل على ليسانس في الآلية (نظام LMD) من جامعة محمد خيضر بسكرة: تطبيقات سطح المكتب والويب، تعديلات الألعاب، وصيانة الهاردوير. Personal digital CV and portfolio of Abderrahmane Djouama — Licence (Bachelor's) holder in Automatic Control (LMD) from Mohamed Khider University of Biskra building desktop apps, web tools, game mods, and PC hardware solutions.",
   keywords: [
-    "Eng Abderrahmane",
-    "المهندس عبد الرحمان",
-    "Abderrahmane",
-    "Automation and Industrial Computing",
+    "Abderrahmane Djouama",
+    "Djouama Abderrahmane",
+    "جوامع عبد الرحمان",
+    "Licence in Automatic Control",
+    "ليسانس في الآلية",
+    "Automatic Control and Industrial Computing",
     "آلية وإعلام آلي صناعي",
     "Mohamed Khider University of Biskra",
     "جامعة محمد خيضر بسكرة",
@@ -68,25 +59,25 @@ export const metadata: Metadata = {
   ],
   authors: [
     {
-      name: "Eng Abderrahmane",
+      name: "Abderrahmane Djouama",
       url: "https://instagram.com/eng_abderrahmane",
     },
   ],
-  creator: "Eng Abderrahmane",
+  creator: "Abderrahmane Djouama",
   openGraph: {
     type: "website",
     locale: "en_US",
     alternateLocale: ["ar_DZ"],
-    title: "Eng Abderrahmane | المهندس عبد الرحمان — Portfolio",
+    title: "Abderrahmane Djouama | جوامع عبد الرحمان",
     description:
-      "Automation & Industrial Computing student at Mohamed Khider University of Biskra. Building desktop software, web tools, game mods, and PC hardware troubleshooting.",
-    siteName: "Eng Abderrahmane",
+      "Personal digital CV and portfolio of Abderrahmane Djouama, Licence (Bachelor's) holder in Automatic Control (LMD) from Mohamed Khider University of Biskra. Building desktop software, web tools, game mods, and PC hardware troubleshooting.",
+    siteName: "Abderrahmane Djouama",
   },
   twitter: {
     card: "summary_large_image",
-    title: "المهندس عبد الرحمان | Eng Abderrahmane",
+    title: "جوامع عبد الرحمان | Abderrahmane Djouama",
     description:
-      "Automation & Industrial Computing Student • Desktop & Web Software, Game Modding, PC Hardware & Tech Content.",
+      "Licence (Bachelor's) in Automatic Control (LMD) · University of Biskra — Desktop & Web Software, Game Modding, PC Hardware & Tech Content.",
   },
   robots: {
     index: true,
@@ -104,7 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-theme="dark"
       style={{ colorScheme: "dark" }}
       suppressHydrationWarning
-      className={`dark ${ibmPlexSansArabic.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
+      className={`dark ${inter.variable} ${notoArabic.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: preferencesInitScript }} />

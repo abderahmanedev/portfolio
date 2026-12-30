@@ -24,7 +24,7 @@ export function HighlightsGrid() {
 
         {/* Grounded About Bio Panel */}
         <Reveal className="mb-6 bg-[var(--surface)] border border-[var(--border)] rounded-sm p-6 sm:p-8">
-          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--accent)] mb-3">
+          <div className="flex items-center gap-2 text-xs font-medium text-[var(--accent)] mb-3">
             <span className="w-2 h-2 bg-[var(--accent)] shrink-0" aria-hidden="true" />
             <span>{pickText(bioLabel, lang)}</span>
           </div>
@@ -42,10 +42,10 @@ export function HighlightsGrid() {
             >
               <div>
                 <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-[var(--border)]">
-                  <span className="font-mono text-lg font-medium text-[var(--accent)] tabular-nums">
+                  <span className="text-base font-semibold text-[var(--accent)] tabular-nums">
                     {item.index}
                   </span>
-                  <span className="font-mono text-[11px] tracking-wider uppercase text-[var(--muted)]">
+                  <span className="text-xs font-medium text-[var(--muted)]">
                     {item.code}
                   </span>
                 </div>
@@ -60,7 +60,7 @@ export function HighlightsGrid() {
               </div>
 
               <div className="pt-3 border-t border-[var(--border)]">
-                <span className="font-mono text-xs text-[var(--ink)]">
+                <span className="text-xs font-medium text-[var(--ink)]">
                   {pickText(item.meta, lang)}
                 </span>
               </div>

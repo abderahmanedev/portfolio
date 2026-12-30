@@ -27,7 +27,7 @@ export function HeroSection() {
             className="w-2 h-2 rounded-full bg-[var(--accent)] shrink-0"
             aria-hidden="true"
           />
-          <span className="font-mono text-[11px] sm:text-xs font-medium tracking-wider uppercase text-[var(--ink)]">
+          <span className="text-xs font-medium text-[var(--ink)]">
             {pickText(siteConfig.hero.status, lang)}
           </span>
         </motion.div>
@@ -41,7 +41,7 @@ export function HeroSection() {
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7 flex flex-col items-start"
           >
-            <p className="font-mono text-xs tracking-wider uppercase text-[var(--muted)] mb-4">
+            <p className="text-xs sm:text-sm font-medium text-[var(--muted)] mb-4">
               {pickText(siteConfig.hero.kicker, lang)}
             </p>
 
@@ -102,11 +102,11 @@ export function HeroSection() {
                   className="w-2 h-2 bg-[var(--accent)] shrink-0"
                   aria-hidden="true"
                 />
-                <span className="font-mono text-xs font-medium tracking-wider uppercase text-[var(--ink)]">
+                <span className="text-xs font-semibold text-[var(--ink)]">
                   {pickText(siteConfig.hero.specSheetHeader, lang)}
                 </span>
               </div>
-              <span className="font-mono text-[11px] text-[var(--muted)] uppercase">
+              <span className="text-xs font-medium text-[var(--muted)]">
                 {pickText(siteConfig.hero.specSheetBadge, lang)}
               </span>
             </div>
@@ -117,12 +117,12 @@ export function HeroSection() {
                   key={row.key.en}
                   className="px-4 py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-3 items-baseline"
                 >
-                  <dt className="sm:col-span-4 font-mono text-xs uppercase tracking-wide text-[var(--muted)]">
+                  <dt className="sm:col-span-4 text-xs font-medium text-[var(--muted)]">
                     {pickText(row.key, lang)}
                   </dt>
                   <dd
                     className={`sm:col-span-8 text-sm text-[var(--ink)] leading-snug ${
-                      row.monoValue ? "font-mono text-[13px] tabular-nums" : ""
+                      row.monoValue ? "tabular-nums font-medium" : ""
                     }`}
                   >
                     {pickText(row.value, lang)}

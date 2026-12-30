@@ -53,21 +53,24 @@ export function formatGithubHandle(url: string): string {
 }
 
 export const siteConfig = {
-  brandMark: "ABDERRAHMANE",
+  brandMark: {
+    ar: "جوامع عبد الرحمان",
+    en: "Abderrahmane Djouama",
+  },
   footerSignature: "by abderrahmane dev",
 
   identity: {
     name: {
-      ar: "المهندس عبد الرحمان",
-      en: "Eng Abderrahmane",
+      ar: "جوامع عبد الرحمان",
+      en: "Abderrahmane Djouama",
     },
     location: {
       ar: "بسكرة، الجزائر",
       en: "Biskra, Algeria",
     },
     academicMajor: {
-      ar: "طالب آلية وإعلام آلي صناعي — كلية العلوم والتكنولوجيا، جامعة محمد خيضر بسكرة",
-      en: "Automation & Industrial Computing Student — Faculty of Science & Technology, Mohamed Khider University of Biskra",
+      ar: "ليسانس في الآلية (نظام LMD) — كلية العلوم والتكنولوجيا، جامعة محمد خيضر بسكرة",
+      en: "Licence (Bachelor's) in Automatic Control (LMD) — Faculty of Science & Technology, Mohamed Khider University of Biskra",
     },
   },
 
@@ -119,12 +122,12 @@ export const siteConfig = {
       en: "AVAILABLE FOR PROJECTS & COLLABORATIONS",
     },
     kicker: {
-      ar: "المهندس عبد الرحمان // بسكرة، الجزائر",
-      en: "ENG ABDERRAHMANE // BISKRA, ALGERIA",
+      ar: "جوامع عبد الرحمان // بسكرة، الجزائر",
+      en: "Abderrahmane Djouama // Biskra, Algeria",
     },
     headline: {
-      ar: "طالب آلية وإعلام آلي صناعي • مطوّر تطبيقات وأدوات تقنية",
-      en: "Automation & Industrial Computing Student • Software & Tech Builder",
+      ar: "حاصل على ليسانس في الآلية (نظام LMD) • مطوّر تطبيقات وأدوات تقنية",
+      en: "Licence (Bachelor's) in Automatic Control (LMD) • Software & Tech Builder",
     },
     valueProposition: {
       ar: "أبني تطبيقات سطح مكتب، مواقع ويب، وأدوات عملية تحل مشاكل حقيقية على الحاسوب. أحب تجربة كل ما هو جديد في البرمجة، تعديلات الألعاب، وتشخيص وإصلاح الهاردوير.",
@@ -152,10 +155,10 @@ export const siteConfig = {
     },
     specRows: [
       {
-        key: { ar: "التخصص", en: "FIELD" },
+        key: { ar: "المؤهل", en: "DEGREE" },
         value: {
-          ar: "آلية وإعلام آلي صناعي",
-          en: "Automation & Industrial Computing",
+          ar: "ليسانس في الآلية (نظام LMD)",
+          en: "Licence (Bachelor's) in Automatic Control — LMD",
         },
       },
       {
@@ -202,20 +205,20 @@ export const siteConfig = {
       en: "ABOUT // PROFILE",
     },
     bio: {
-      ar: "أدرس الآلية والإعلام الآلي الصناعي في كلية العلوم والتكنولوجيا بجامعة محمد خيضر بسكرة، لكن اهتمامي بالتقنية لا يتوقف عند مجال واحد. أحب استكشاف وبناء أي فكرة جديدة أحتاجها أو تلفت انتباهي: من تطوير تطبيقات سطح مكتب لتسهيل العمل الإداري، إلى بناء مواقع ويب وأدوات للحاسوب، إلى تجربة تعديلات وبرمجيات للألعاب، وصولاً إلى فهم الحاسوب من الداخل وتشخيص وإصلاح أعطال الهاردوير. وبجانب البرمجة، أشارك تجاربي الجامعية والتقنية عبر محتوى تعليمي وورشات للطلبة.",
-      en: "I study Automation & Industrial Computing at the Faculty of Science & Technology, Mohamed Khider University of Biskra. Rather than boxing myself into one narrow niche, I enjoy learning whatever fits the problem—building desktop software for real workflows, web platforms, PC utilities, and game mods, alongside hands-on PC hardware repair and troubleshooting. Outside coding, I share practical university and tech content and lead student workshops.",
+      ar: "حصلت على شهادة الليسانس في الآلية (نظام LMD) من كلية العلوم والتكنولوجيا بجامعة محمد خيضر بسكرة، لكن اهتمامي بالتقنية لا يتوقف عند مجال واحد. أحب استكشاف وبناء أي فكرة جديدة أحتاجها أو تلفت انتباهي: من تطوير تطبيقات سطح مكتب لتسهيل العمل الإداري، إلى بناء مواقع ويب وأدوات للحاسوب، إلى تجربة تعديلات وبرمجيات للألعاب، وصولاً إلى فهم الحاسوب من الداخل وتشخيص وإصلاح أعطال الهاردوير. وبجانب البرمجة، أشارك تجاربي الجامعية والتقنية عبر محتوى تعليمي وورشات للطلبة.",
+      en: "I hold a Licence (Bachelor's) degree in Automatic Control under the LMD system from the Faculty of Science & Technology, Mohamed Khider University of Biskra. Rather than boxing myself into one narrow niche, I enjoy learning whatever fits the problem—building desktop software for real workflows, web platforms, PC utilities, and game mods, alongside hands-on PC hardware repair and troubleshooting. Outside coding, I share practical university and tech content and lead student workshops.",
     },
     items: [
       {
         index: "01",
         code: "ACAD // BSK-07",
         title: {
-          ar: "التخصص الجامعي",
+          ar: "التكوين الجامعي",
           en: "Academic Track",
         },
         description: {
-          ar: "طالب آلية وإعلام آلي صناعي في كلية العلوم والتكنولوجيا بجامعة محمد خيضر بسكرة، مع اهتمام بالتحكم الآلي والمنطق الصناعي.",
-          en: "Automation & Industrial Computing student at the Faculty of Science & Technology, Mohamed Khider University of Biskra.",
+          ar: "ليسانس في الآلية ضمن نظام LMD في كلية العلوم والتكنولوجيا بجامعة محمد خيضر بسكرة، مع اهتمام بالتحكم الآلي والمنطق الصناعي.",
+          en: "Licence (Bachelor's) in Automatic Control under the LMD system at the Faculty of Science & Technology, Mohamed Khider University of Biskra.",
         },
         meta: {
           ar: "جامعة محمد خيضر بسكرة",
@@ -441,6 +444,25 @@ export const siteConfig = {
       ar: "خط زمني مختصر للتجربة الأكاديمية والعملية.",
       en: "Key Academic, Technical & Content Milestones.",
     },
+    education: {
+      sectionLabel: { ar: "التكوين الأكاديمي", en: "Education" },
+      title: {
+        ar: "ليسانس في الآلية (نظام LMD)",
+        en: "Licence (Bachelor's) in Automatic Control — LMD System",
+      },
+      institution: {
+        ar: "كلية العلوم والتكنولوجيا — جامعة محمد خيضر بسكرة",
+        en: "Faculty of Science & Technology — University of Mohamed Khider Biskra",
+      },
+      standing: {
+        ar: "المرتبة الثانية في الدفعة",
+        en: "Ranked 2nd in Cohort",
+      },
+      summary: {
+        ar: "مسار دراسي بنظام LMD مع التخصص في الآلية بدءاً من السنة الثانية حتى نيل شهادة الليسانس، والتخرج في المرتبة الثانية على مستوى الدفعة.",
+        en: "Completed under the LMD system, specializing in Automatic Control from the second year through earning the Licence degree and graduating second in the cohort.",
+      },
+    },
     milestones: [
       {
         index: "01",
@@ -448,11 +470,11 @@ export const siteConfig = {
         tag: { ar: "جامعة محمد خيضر بسكرة", en: "UNIV. OF BISKRA" },
         title: {
           ar: "الالتحاق بتخصص الآلية والإعلام الآلي الصناعي",
-          en: "Automation & Industrial Computing Track",
+          en: "Automatic Control & Industrial Computing Track",
         },
         description: {
           ar: "بداية الدراسة في كلية العلوم والتكنولوجيا بجامعة محمد خيضر بسكرة، مع اهتمام عملي بالتحكم الآلي (PLC)، الدوائر الإلكترونية، والبرمجة.",
-          en: "Started studying Automation & Industrial Computing at Mohamed Khider University of Biskra, combining PLC logic and electronics with hands-on software.",
+          en: "Started studying Automatic Control & Industrial Computing at Mohamed Khider University of Biskra, combining PLC logic and electronics with hands-on software.",
         },
       },
       {
@@ -521,6 +543,25 @@ export const siteConfig = {
         },
       },
     ] as JourneyMilestone[],
+    workshops: {
+      label: { ar: "الورشات واللقاءات", en: "WORKSHOPS & TALKS" },
+      title: {
+        ar: "ورشات تدريبية وجلسات تطبيقية داخل الجامعة.",
+        en: "University Workshops & Training Sessions.",
+      },
+      photoPlaceholder: {
+        ar: "أضف الصورة في",
+        en: "Add photo at",
+      },
+      openPhoto: { ar: "معاينة الصورة", en: "View photo" },
+      closeLightbox: { ar: "إغلاق", en: "Close" },
+      prevPhoto: { ar: "الصورة السابقة", en: "Previous photo" },
+      nextPhoto: { ar: "الصورة التالية", en: "Next photo" },
+      coverageLink: {
+        ar: "التغطية الرسمية للكلية",
+        en: "Official Faculty Coverage",
+      },
+    },
   },
 
   contactSection: {

@@ -30,10 +30,10 @@ export function StackMatrix() {
             >
               <div className="p-5 border-b border-[var(--border)] bg-[var(--surface-recess)]">
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="font-mono text-xs text-[var(--accent)] font-medium tabular-nums">
+                  <span className="text-xs text-[var(--accent)] font-medium tabular-nums">
                     {column.code}
                   </span>
-                  <span className="font-mono text-[11px] text-[var(--muted)] tabular-nums">
+                  <span className="text-xs text-[var(--muted)] font-medium tabular-nums">
                     {String(column.items.length).padStart(2, "0")}
                   </span>
                 </div>
@@ -59,9 +59,7 @@ export function StackMatrix() {
                       />
                       <span
                         dir={item.isMono && lang === "ar" ? "ltr" : undefined}
-                        className={`text-[13px] leading-snug text-[var(--ink)] ${
-                          item.isMono ? "font-mono" : "font-medium"
-                        }`}
+                        className="text-[13px] font-medium leading-snug text-[var(--ink)]"
                       >
                         {text}
                       </span>

@@ -35,14 +35,14 @@ export function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <Link
           href="/#top"
-          className="inline-flex items-center gap-2.5 text-[var(--ink)] hover:opacity-85 transition-opacity shrink-0"
+          className="inline-flex items-center gap-2 sm:gap-2.5 text-[var(--ink)] hover:opacity-85 transition-opacity min-w-0"
         >
           <span
             className="w-2.5 h-2.5 bg-[var(--accent)] rounded-[1px] shrink-0"
             aria-hidden="true"
           />
-          <span className="font-mono text-sm font-medium tracking-[0.14em] uppercase">
-            {siteConfig.brandMark}
+          <span className="text-[13px] sm:text-sm font-semibold text-[var(--ink)] truncate">
+            {pickText(siteConfig.brandMark, lang)}
           </span>
         </Link>
 
@@ -63,7 +63,7 @@ export function Header() {
             type="button"
             onClick={toggleLang}
             aria-label={pickText(siteConfig.nav.langSwitchLabel, lang)}
-            className="h-9 px-3 border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--ink)] rounded-sm font-mono text-xs inline-flex items-center gap-1.5 text-[var(--ink)] transition-colors cursor-pointer"
+            className="h-9 px-3 border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--ink)] rounded-sm text-xs font-medium inline-flex items-center gap-1.5 text-[var(--ink)] transition-colors cursor-pointer"
           >
             <span
               className={
@@ -132,7 +132,7 @@ export function Header() {
                 className="py-3 text-sm font-medium text-[var(--ink)] hover:text-[var(--accent)] transition-colors flex items-center justify-between"
               >
                 <span>{item.label}</span>
-                <span className="font-mono text-xs text-[var(--muted)]">
+                <span className="text-xs font-medium text-[var(--muted)]">
                   {item.tag}
                 </span>
               </Link>

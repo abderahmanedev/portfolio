@@ -70,10 +70,10 @@ export function ProjectCover({
     >
       {/* Top technical header row */}
       <div className="flex items-center justify-between gap-3">
-        <span className="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] rounded-[2px]">
+        <span className="text-xs font-medium px-2 py-0.5 border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] rounded-[2px]">
           {categoryLabel}
         </span>
-        <span className="font-mono text-[11px] text-[var(--muted)] tabular-nums">
+        <span className="text-xs font-medium text-[var(--muted)] tabular-nums">
           {project.year}
         </span>
       </div>
@@ -81,7 +81,7 @@ export function ProjectCover({
       {/* Bottom technical metadata + Signal Red accent line */}
       <div>
         <div className="h-[2px] w-10 bg-[var(--accent)] mb-2.5" />
-        <p className="font-mono text-[11px] sm:text-xs tracking-wider uppercase text-[var(--muted)]">
+        <p className="text-xs font-medium text-[var(--muted)]">
           {pickText(project.metaTag, lang)}
         </p>
       </div>

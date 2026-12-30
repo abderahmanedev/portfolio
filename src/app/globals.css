@@ -38,9 +38,9 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --font-arabic: var(--font-ibm-arabic);
-  --font-display: var(--font-space-grotesk);
-  --font-mono: var(--font-jetbrains-mono);
+  --font-sans: var(--font-inter), var(--font-arabic), system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-heading: var(--font-inter), var(--font-arabic), system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 html {
@@ -58,23 +58,35 @@ html {
 body {
   background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-ibm-arabic), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-inter), var(--font-arabic), system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  font-weight: 400;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
 
-html[lang="en"] body {
-  font-family: var(--font-ibm-arabic), var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+.font-heading,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-inter), var(--font-arabic), system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
 }
 
-html[lang="en"] .font-heading {
-  font-family: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
-  letter-spacing: -0.025em;
+/* Comfortable Arabic RTL reading rhythm and undistorted connected glyphs */
+html[dir="rtl"],
+html[dir="rtl"] *,
+html[lang="ar"],
+html[lang="ar"] * {
+  letter-spacing: normal;
 }
 
-html[lang="ar"] .font-heading {
-  font-family: var(--font-ibm-arabic), system-ui, -apple-system, sans-serif;
-  letter-spacing: 0;
+html[dir="rtl"] body,
+html[dir="rtl"] p,
+html[lang="ar"] body,
+html[lang="ar"] p {
+  line-height: 1.7;
 }
 
 html.theme-transition body,

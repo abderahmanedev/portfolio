@@ -11,8 +11,6 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { CaseStudyBlocks } from "@/components/CaseStudyBlocks";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
 import { ProjectCover } from "@/components/ProjectCover";
 import { usePreferences } from "@/context/PreferencesContext";
 import {
@@ -44,7 +42,7 @@ function ShieldBadge({ badge }: { badge: ProjectBadge }) {
   const content = (
     <span
       dir="ltr"
-      className="inline-flex items-stretch font-mono text-[11px] font-bold uppercase tracking-wider overflow-hidden leading-none select-none"
+      className="inline-flex items-stretch text-[11px] font-semibold overflow-hidden leading-none select-none"
     >
       <span className="bg-[#555555] text-white px-2.5 py-1.5 flex items-center">
         {badge.label}
@@ -123,22 +121,18 @@ export function ProjectCaseStudyView({
   const resolvedHeroSrc = heroSrc?.trim() ?? "";
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)]">
-      <Header />
-
-      <main className="flex-1">
-        <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+    <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
           {/* Top Back Navigation */}
           <div className="flex items-center justify-between gap-4">
             <Link
               href="/#projects"
-              className="inline-flex items-center gap-2 px-3.5 py-2 border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--ink)] rounded-sm font-mono text-xs text-[var(--ink)] transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-2 border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--ink)] rounded-sm text-xs font-medium text-[var(--ink)] transition-colors"
             >
               <BackArrow className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{pickText(labels.backToProjects, lang)}</span>
             </Link>
 
-            <span className="font-mono text-xs text-[var(--muted)] tabular-nums">
+            <span className="text-xs font-medium text-[var(--muted)] tabular-nums">
               {project.year}
             </span>
           </div>
@@ -160,7 +154,7 @@ export function ProjectCaseStudyView({
                   title={displayUrlHint}
                   className="group inline-flex flex-col items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
                 >
-                  <h1 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-[var(--ink)] leading-[1.18] inline-flex flex-wrap items-center justify-center gap-2">
+                  <h1 className="font-heading text-3xl sm:text-5xl font-bold text-[var(--ink)] leading-[1.2] inline-flex flex-wrap items-center justify-center gap-2">
                     <span>{pickText(project.title, lang)}</span>
                     <ExternalArrow
                       className="w-5 h-5 text-[var(--muted)] opacity-60 group-hover:opacity-100 group-hover:text-[var(--accent)] transition-all shrink-0"
@@ -169,13 +163,13 @@ export function ProjectCaseStudyView({
                   </h1>
                   <span
                     dir="ltr"
-                    className="font-mono text-xs text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors break-all"
+                    className="text-xs font-medium text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors break-all"
                   >
                     {displayUrlHint}
                   </span>
                 </a>
               ) : (
-                <h1 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-[var(--ink)] leading-[1.18] text-center">
+                <h1 className="font-heading text-3xl sm:text-5xl font-bold text-[var(--ink)] leading-[1.2] text-center">
                   {pickText(project.title, lang)}
                 </h1>
               )}
@@ -233,7 +227,7 @@ export function ProjectCaseStudyView({
               <div className="space-y-8">
                 {project.fullDescription ? (
                   <section className="space-y-3">
-                    <h2 className="font-mono text-xs sm:text-sm font-medium uppercase tracking-wider text-[var(--accent)]">
+                    <h2 className="font-heading text-sm sm:text-base font-semibold text-[var(--accent)]">
                       {pickText(labels.overview, lang)}
                     </h2>
                     <p className="text-base sm:text-[17px] text-[var(--ink)] leading-[1.8]">
@@ -243,7 +237,7 @@ export function ProjectCaseStudyView({
                 ) : (
                   <>
                     <section className="space-y-3">
-                      <h2 className="font-mono text-xs sm:text-sm font-medium uppercase tracking-wider text-[var(--accent)]">
+                      <h2 className="font-heading text-sm sm:text-base font-semibold text-[var(--accent)]">
                         {pickText(labels.challenge, lang)}
                       </h2>
                       <p className="text-base sm:text-[17px] text-[var(--ink)] leading-[1.8]">
@@ -252,7 +246,7 @@ export function ProjectCaseStudyView({
                     </section>
 
                     <section className="space-y-3">
-                      <h2 className="font-mono text-xs sm:text-sm font-medium uppercase tracking-wider text-[var(--accent)]">
+                      <h2 className="font-heading text-sm sm:text-base font-semibold text-[var(--accent)]">
                         {pickText(labels.solution, lang)}
                       </h2>
                       <p className="text-base sm:text-[17px] text-[var(--ink)] leading-[1.8]">
@@ -267,7 +261,7 @@ export function ProjectCaseStudyView({
             {/* Key Highlights Checklist */}
             {project.highlights[lang].length > 0 ? (
               <section className="border border-[var(--border)] bg-[var(--surface)] rounded-sm p-5 sm:p-6">
-                <h2 className="font-mono text-xs uppercase tracking-wider text-[var(--muted)] mb-4">
+                <h2 className="font-heading text-sm font-semibold text-[var(--muted)] mb-4">
                   {pickText(labels.highlights, lang)}
                 </h2>
                 <ul className="space-y-3">
@@ -298,8 +292,8 @@ export function ProjectCaseStudyView({
                 href={`/projects/${prevProject.slug}`}
                 className="group border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] rounded-sm p-5 transition-colors flex flex-col justify-between gap-3"
               >
-                <div className="flex items-center justify-between gap-2 font-mono text-xs text-[var(--muted)]">
-                  <span className="inline-flex items-center gap-1 uppercase">
+                <div className="flex items-center justify-between gap-2 text-xs font-medium text-[var(--muted)]">
+                  <span className="inline-flex items-center gap-1">
                     <PrevIcon className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{pickText(labels.prevProject, lang)}</span>
                   </span>
@@ -314,9 +308,9 @@ export function ProjectCaseStudyView({
                 href={`/projects/${nextProject.slug}`}
                 className="group border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] rounded-sm p-5 transition-colors flex flex-col justify-between gap-3 text-end"
               >
-                <div className="flex items-center justify-between gap-2 font-mono text-xs text-[var(--muted)]">
+                <div className="flex items-center justify-between gap-2 text-xs font-medium text-[var(--muted)]">
                   <span className="tabular-nums">{nextProject.year}</span>
-                  <span className="inline-flex items-center gap-1 uppercase">
+                  <span className="inline-flex items-center gap-1">
                     <span>{pickText(labels.nextProject, lang)}</span>
                     <NextIcon className="w-3.5 h-3.5" aria-hidden="true" />
                   </span>
@@ -328,9 +322,5 @@ export function ProjectCaseStudyView({
             </nav>
           ) : null}
         </article>
-      </main>
-
-      <Footer />
-    </div>
   );
 }

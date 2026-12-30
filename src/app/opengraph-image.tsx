@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Eng Abderrahmane — Automation & Industrial Computing | Software Systems";
+  "Abderrahmane Djouama — Automatic Control & Industrial Computing | Digital CV";
 export const size = {
   width: 1200,
   height: 630,
@@ -49,7 +49,7 @@ export default function OpenGraphImage() {
                 letterSpacing: "0.08em",
               }}
             >
-              ABDERRAHMANE // PORTFOLIO
+              ABDERRAHMANE DJOUAMA // DIGITAL CV
             </span>
           </div>
           <span style={{ fontSize: "20px", color: "#66645D" }}>
@@ -73,7 +73,7 @@ export default function OpenGraphImage() {
               letterSpacing: "0.08em",
             }}
           >
-            AUTOMATION & INDUSTRIAL COMPUTING · SOFTWARE ENGINEERING · TECH CREATOR
+            AUTOMATIC CONTROL & INDUSTRIAL COMPUTING · SOFTWARE ENGINEERING · TECH CREATOR
           </span>
           <div
             style={{
@@ -83,7 +83,7 @@ export default function OpenGraphImage() {
               color: "#141413",
             }}
           >
-            Eng Abderrahmane
+            Abderrahmane Djouama
           </div>
           <div
             style={{

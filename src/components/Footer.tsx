@@ -13,7 +13,7 @@ export function Footer() {
     <footer className="border-t border-[var(--border)] bg-[var(--surface)] mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--ink)]">
+          <div className="flex items-center gap-2 text-xs font-medium text-[var(--ink)]">
             <span
               className="w-2 h-2 bg-[var(--accent)]"
               aria-hidden="true"
@@ -31,7 +31,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
+        <div className="flex flex-wrap items-center gap-3 text-xs font-medium">
           <a
             href={siteConfig.links.instagram.url}
             target="_blank"
