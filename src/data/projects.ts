@@ -625,7 +625,7 @@ export const projectsData: ProjectItem[] = [
       ],
     },
     image: "/projects/ChestMemory-card.jpg",
-    detailImage: "/projects/ChestMemory-hero.jpg", // 16:9 detail hero (set null to hide, or omit to use image)
+    detailImage: "/projects/chestmemory-hero.jpg", // 16:9 detail hero (set null to hide, or omit to use image)
     liveUrl: "",
     repoUrl: "",
     caseStudy: [
